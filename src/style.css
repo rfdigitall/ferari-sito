@@ -885,3 +885,16 @@ body { font-size: 18px; }
   .ht-chips li:nth-child(3) { display: none; }
   .hero-trust { padding-bottom: 1.1rem; }
 }
+
+/* ---- lampadina che si accende e si spegne ---- */
+.bulb-halo, .bulb-on, .bulb-rays { opacity: 0; }
+body.is-ready .bulb-halo, body.is-ready .bulb-on, body.is-ready .bulb-rays { animation: bulbOn 4s ease-in-out 2.6s infinite backwards; }
+.bulb-on { filter: drop-shadow(0 0 8px rgba(255,191,6,.85)); }
+@keyframes bulbOn { 0% { opacity: 0; } 5% { opacity: 1; } 8% { opacity: .3; } 11% { opacity: 1; } 56% { opacity: 1; } 60% { opacity: 0; } 100% { opacity: 0; } }
+.no-js .bulb-on, .no-js .bulb-rays { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bulb-halo, .bulb-on, .bulb-rays { animation: none !important; opacity: 1; } .bulb-halo { opacity: .7; } }
+@media (max-width: 999px) { .bulb-on { filter: none; } }
+/* ---- modulo: due pulsanti ---- */
+.form-actions { display: grid; gap: .7rem; }
+.form-actions .btn { width: 100%; justify-content: center; gap: .6rem; }
+.form-actions .btn svg { width: 22px; height: 22px; flex: none; }
