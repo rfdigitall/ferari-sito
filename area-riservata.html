@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11114d">
+<title>Area riservata | Ferari Impianti</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Source Sans 3";font-weight:200 900;font-display:swap;src:url(fonts/source-sans-3-var.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:100 900;font-display:swap;src:url(fonts/montserrat-var.woff2) format("woff2")}
+:root{--navy:#11114d;--deep:#08082b;--amber:#ffbf06;--paper:#eceef6;--ink:#0a0a2c;--mut:#555a7c;--line:#dcdff0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+h1,h2{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;font-weight:700;padding:.8rem 1.1rem;background:none}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.primo{background:var(--amber);color:var(--deep);width:100%;font-size:1.05rem}
+input[type=email],input[type=password],input[type=text],select{display:block;width:100%;margin-top:.3rem;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:#f6f7fc;min-width:0}
+label{display:block;font-weight:700;font-size:.9rem}
+.msg{margin:.8rem 0 0;font-weight:600;min-height:1.4em}.err{color:#c5221f}.ok{color:#137a47}
+
+/* accesso */
+#accessoBox{min-height:100vh;display:grid;place-items:center;padding:1.4rem;background:var(--navy) linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)}
+#accesso{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:2rem 1.6rem 1.4rem;box-shadow:0 30px 80px rgba(0,0,0,.35);border-top:5px solid var(--amber)}
+#accesso img{display:block;margin:0 auto .6rem;width:96px;height:96px;background:var(--navy);border-radius:18px;object-fit:contain;padding:6px}
+#accesso h1{font-size:1.45rem;text-align:center}
+#accesso p.sub{text-align:center;color:var(--mut);margin:.3rem 0 1.4rem}
+#accesso label{margin-bottom:.9rem}
+.torna{display:block;text-align:center;margin-top:1rem;color:var(--mut);font-size:.92rem}
+
+/* pannello */
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:3px solid var(--amber)}
+.barra{max-width:1040px;margin:0 auto;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.8rem}
+.barra img{width:42px;height:42px;object-fit:contain}
+.barra div{flex:1;line-height:1.2}
+.barra b{font-family:"Montserrat",sans-serif;display:block}.barra span{font-size:.85rem;color:#c9cbe8}
+.barra a,.barra button{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:.45rem .75rem;font-size:.9rem;text-decoration:none;font-weight:600}
+main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+.card{background:#fff;border-radius:16px;padding:1.3rem;box-shadow:0 10px 34px rgba(10,10,44,.08)}
+.card h2,.titolo h2{font-size:1.15rem}
+.sub2{color:var(--mut);margin:.2rem 0 1rem;font-size:.95rem}
+#zona{display:block;border:2px dashed #b9bedc;border-radius:14px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:#f8f9fe;transition:border-color .2s,background .2s}
+#zona.sopra,#zona:hover{border-color:var(--navy);background:#eef0fb}
+#zona svg{width:40px;height:40px;color:var(--navy)}
+#zona strong{display:block;font-size:1.1rem}#zona small{color:var(--mut)}
+#files{position:absolute;opacity:0;width:1px;height:1px}
+#coda{display:grid;gap:.8rem;margin:1rem 0}
+.voce{display:grid;grid-template-columns:96px 1fr auto;gap:.8rem;align-items:start;border:1px solid var(--line);border-radius:12px;padding:.7rem}
+.voce img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+.campi{display:grid;gap:.1rem}.campi input,.campi select{margin-top:.35rem;padding:.55rem .7rem;font-size:.95rem}
+.x{color:var(--mut);font-size:1.4rem;line-height:1;padding:.2rem .4rem}
+#barraProg{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:.9rem}
+#barraProg i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+.titolo{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:2rem 0 1rem}
+.titolo span{color:var(--mut);font-weight:600}
+#elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.foto{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(10,10,44,.08);display:flex;flex-direction:column}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto .campi{padding:.3rem .8rem .5rem}
+.azioni{display:flex;gap:.4rem;padding:0 .8rem .8rem;margin-top:auto}
+.azioni button{flex:1;padding:.55rem .4rem;font-size:.88rem;background:#eef0fb}
+.azioni .via{background:#fdeceb;color:#c5221f}
+.vuoto{grid-column:1/-1;text-align:center;color:var(--mut);padding:2.4rem 1rem;border:1px dashed #b9bedc;border-radius:14px}
+#avviso{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--deep);color:#fff;padding:.7rem 1.1rem;border-radius:99px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);white-space:nowrap;z-index:9}
+@media(max-width:560px){.voce{grid-template-columns:72px 1fr auto}.voce img{width:72px;height:72px}.barra a{display:none}}
+</style>
+</head>
+<body>
+
+<div id="accessoBox">
+  <form id="accesso">
+    <img src="img/mark-96.webp" alt="">
+    <h1>Area riservata</h1>
+    <p class="sub">Ferari Impianti · gestione delle foto</p>
+    <label>Email<input type="email" id="email" autocomplete="username" required></label>
+    <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+    <button class="primo" id="entra">Accedi</button>
+    <p class="msg err" id="errAccesso" role="alert"></p>
+    <a class="torna" href="/">Torna al sito</a>
+  </form>
+</div>
+
+<div id="pannello" hidden>
+  <header><div class="barra">
+    <img src="img/mark-96.webp" alt="">
+    <div><b>Area riservata</b><span id="chi"></span></div>
+    <a href="/#lavori" target="_blank" rel="noopener">Vedi il sito</a>
+    <button type="button" id="esci">Esci</button>
+  </div></header>
+  <main>
+    <section class="card">
+      <h2>Aggiungi foto</h2>
+      <p class="sub2">Meglio in orizzontale e ben illuminate. Evita volti, targhe e numeri civici dei clienti.</p>
+      <label id="zona" for="files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong>Scegli le foto</strong><small>dal telefono o trascinale qui</small>
+      </label>
+      <input type="file" id="files" accept="image/*" multiple>
+      <div id="coda"></div>
+      <button type="button" class="primo" id="pubblica" disabled>Pubblica sul sito</button>
+      <div id="barraProg" hidden><i></i></div>
+      <p class="msg" id="stato" role="status"></p>
+    </section>
+    <div class="titolo"><h2>Foto pubblicate</h2><span id="conta"></span></div>
+    <div id="elenco"></div>
+  </main>
+</div>
+<div id="avviso" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var BASE = 'https://rxlrfkmmoqdowjzsipgj.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4bHJma21tb3Fkb3dqenNpcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjkyMzUsImV4cCI6MjA5OTk0NTIzNX0.86OHaiTD7vyBkX-SgAlCFf0m4GxWobX26_Rz3oW2Ya8';
+  var CAT = ['', 'Elettrico', 'Idraulico', 'Climatizzazione', 'Caldaie'];
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, testo) { var e = document.createElement(tag); if (cls) e.className = cls; if (testo) e.textContent = testo; return e; };
+  var sess = null, coda = [], foto = [], occupato = false, tAvviso;
+  try { sess = JSON.parse(localStorage.getItem('ferari_area') || 'null'); } catch (e) {}
+
+  function salva(s) { sess = s; try { s ? localStorage.setItem('ferari_area', JSON.stringify(s)) : localStorage.removeItem('ferari_area'); } catch (e) {} }
+  function token(tipo, corpo) {
+    return fetch(BASE + '/auth/v1/token?grant_type=' + tipo, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { if (!r.ok) throw new Error('accesso'); return r.json(); })
+      .then(function (j) { salva({ a: j.access_token, r: j.refresh_token, scade: Date.now() + (j.expires_in - 60) * 1000, uid: j.user.id, email: j.user.email || '' }); });
+  }
+  function fresca() { return !sess ? Promise.reject(new Error('accesso')) : Date.now() < sess.scade ? Promise.resolve() : token('refresh_token', { refresh_token: sess.r }); }
+  function api(percorso, opz) {
+    return fresca().then(function () {
+      opz = opz || {};
+      opz.headers = Object.assign({ apikey: KEY, Authorization: 'Bearer ' + sess.a }, opz.headers || {});
+      return fetch(BASE + percorso, opz).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+    });
+  }
+  function scrivi(metodo, percorso, corpo) { return api(percorso, { method: metodo, headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(corpo) }); }
+  function url(f) { return BASE + '/storage/v1/object/public/sito-lavori/' + f; }
+  function avviso(t) { var a = $('avviso'); a.textContent = t; a.hidden = false; clearTimeout(tAvviso); tAvviso = setTimeout(function () { a.hidden = true; }, 2600); }
+
+  function mostra(dentro) { $('accessoBox').hidden = dentro; $('pannello').hidden = !dentro; }
+  function fuori(testo) { salva(null); mostra(false); $('errAccesso').textContent = testo || ''; }
+  function apri() {
+    return api('/rest/v1/sito_admin?select=user_id&user_id=eq.' + sess.uid).then(function (r) { return r.json(); }).then(function (a) {
+      if (!a.length) return fuori('Questo utente non è autorizzato.');
+      $('chi').textContent = sess.email; mostra(true); return elenco();
+    }).catch(function () { fuori('Accedi di nuovo.'); });
+  }
+
+  function selettore(valore) {
+    var s = el('select'); s.setAttribute('aria-label', 'Tipo di lavoro');
+    CAT.forEach(function (c) { var o = el('option', '', c || 'Tipo di lavoro'); o.value = c; s.appendChild(o); });
+    s.value = valore || ''; return s;
+  }
+  function campoTesto(valore) { var i = el('input'); i.type = 'text'; i.maxLength = 120; i.value = valore || ''; i.placeholder = 'Descrizione, es. Quadro nuovo a Zocca'; i.setAttribute('aria-label', 'Descrizione'); return i; }
+
+  /* foto pubblicate */
+  function elenco() {
+    return api('/rest/v1/sito_lavori?select=id,file,mini,didascalia,categoria,ordine&order=ordine.desc').then(function (r) { return r.json(); }).then(function (righe) { foto = righe; disegna(); });
+  }
+  function disegna() {
+    var box = $('elenco'); box.textContent = '';
+    $('conta').textContent = foto.length ? foto.length + (foto.length === 1 ? ' foto' : ' foto online') : '';
+    if (!foto.length) { box.appendChild(el('p', 'vuoto', 'Ancora nessuna foto. La sezione "Lavori" comparirà sul sito con la prima.')); return; }
+    foto.forEach(function (x, n) {
+      var c = el('article', 'foto'), i = el('img'), campi = el('div', 'campi'), tipo = selettore(x.categoria), testo = campoTesto(x.didascalia), az = el('div', 'azioni');
+      i.src = url(x.mini); i.alt = x.didascalia || 'Foto'; i.loading = 'lazy';
+      function aggiorna() {
+        scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + x.id, { categoria: tipo.value, didascalia: testo.value.trim() })
+          .then(function () { x.categoria = tipo.value; x.didascalia = testo.value.trim(); avviso('Salvato'); }).catch(function () { avviso('Non salvato, riprova'); });
+      }
+      tipo.addEventListener('change', aggiorna); testo.addEventListener('change', aggiorna);
+      var su = el('button', '', n ? 'Metti per prima' : 'È la prima'); su.type = 'button'; su.disabled = !n;
+      su.addEventListener('click', function () {
+        su.disabled = true;
+        scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + x.id, { ordine: Date.now() }).then(elenco).then(function () { avviso('Spostata in cima'); }).catch(function () { su.disabled = false; avviso('Non riuscito, riprova'); });
+      });
+      var via = el('button', 'via', 'Togli'); via.type = 'button';
+      via.addEventListener('click', function () {
+        if (!confirm('Togliere questa foto dal sito?')) return;
+        via.disabled = true;
+        api('/rest/v1/sito_lavori?id=eq.' + x.id, { method: 'DELETE' })
+          .then(function () { return api('/storage/v1/object/sito-lavori', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: [x.file, x.mini] }) }).catch(function () {}); })
+          .then(elenco).then(function () { avviso('Foto tolta'); }).catch(function () { via.disabled = false; avviso('Non riuscito, riprova'); });
+      });
+      campi.appendChild(tipo); campi.appendChild(testo); az.appendChild(su); az.appendChild(via);
+      c.appendChild(i); c.appendChild(campi); c.appendChild(az); box.appendChild(c);
+    });
+  }
+
+  /* foto da pubblicare */
+  function aggiungi(lista) {
+    if (occupato) return;
+    Array.prototype.forEach.call(lista, function (f) {
+      if (!/^image\//.test(f.type)) return;
+      var riga = el('div', 'voce'), i = el('img'), campi = el('div', 'campi'), tipo = selettore(''), testo = campoTesto(''), x = el('button', 'x', '×');
+      var voce = { file: f, riga: riga, tipo: tipo, testo: testo };
+      i.src = URL.createObjectURL(f); i.alt = ''; x.type = 'button'; x.setAttribute('aria-label', 'Non caricare questa foto');
+      x.addEventListener('click', function () { if (occupato) return; coda.splice(coda.indexOf(voce), 1); riga.remove(); pulsante(); });
+      campi.appendChild(tipo); campi.appendChild(testo); riga.appendChild(i); riga.appendChild(campi); riga.appendChild(x);
+      $('coda').appendChild(riga); coda.push(voce);
+    });
+    $('files').value = ''; $('stato').textContent = ''; pulsante();
+  }
+  function pulsante() { var n = coda.length; $('pubblica').disabled = !n || occupato; $('pubblica').textContent = n > 1 ? 'Pubblica ' + n + ' foto sul sito' : 'Pubblica sul sito'; }
+
+  /* riduce la foto nel telefono prima di inviarla */
+  function riduci(file, lato) {
+    return new Promise(function (ok, no) {
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.min(1, lato / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function (b) {
+          if (b && b.type === 'image/webp') return ok(b);
+          c.toBlob(function (j) { j ? ok(j) : no(new Error('foto')); }, 'image/jpeg', 0.82);
+        }, 'image/webp', 0.8);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); no(new Error('foto')); };
+      img.src = u;
+    });
+  }
+  function invia(nome, blob) { return api('/storage/v1/object/sito-lavori/' + nome, { method: 'POST', headers: { 'Content-Type': blob.type, 'cache-control': 'max-age=31536000' }, body: blob }); }
+  function carica(v) {
+    var id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), grande, piccola;
+    return riduci(v.file, 1600).then(function (b) { grande = b; return riduci(v.file, 640); }).then(function (b) {
+      piccola = b;
+      var ext = grande.type === 'image/webp' ? '.webp' : '.jpg', nf = id + ext, nm = id + '_m' + ext;
+      return invia(nf, grande).then(function () { return invia(nm, piccola); }).then(function () {
+        return scrivi('POST', '/rest/v1/sito_lavori', { file: nf, mini: nm, didascalia: v.testo.value.trim(), categoria: v.tipo.value });
+      });
+    });
+  }
+  $('pubblica').addEventListener('click', function () {
+    var st = $('stato'), lista = coda.slice(), tot = lista.length, fatte = 0, fallite = 0, barra = $('barraProg');
+    occupato = true; pulsante(); barra.hidden = false; st.className = 'msg'; barra.firstElementChild.style.width = '4%';
+    (function prossima(n) {
+      if (!lista.length) {
+        occupato = false; pulsante(); barra.hidden = true;
+        st.className = fallite ? 'msg err' : 'msg ok';
+        st.textContent = fallite ? fallite + ' foto non caricate: sono ancora qui, riprova.' : (tot > 1 ? 'Fatto, le foto sono sul sito.' : 'Fatto, la foto è sul sito.');
+        return elenco().catch(function () {});
+      }
+      var v = lista.shift(); st.textContent = 'Carico la foto ' + n + ' di ' + tot + '...';
+      carica(v).then(function () { coda.splice(coda.indexOf(v), 1); v.riga.remove(); }, function () { fallite++; })
+        .then(function () { fatte++; barra.firstElementChild.style.width = Math.round(fatte / tot * 100) + '%'; prossima(n + 1); });
+    })(1);
+  });
+
+  var zona = $('zona');
+  $('files').addEventListener('change', function () { aggiungi(this.files); });
+  ['dragover', 'dragenter'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.add('sopra'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.remove('sopra'); }); });
+  zona.addEventListener('drop', function (e) { aggiungi(e.dataTransfer.files); });
+  window.addEventListener('beforeunload', function (e) { if (occupato) { e.preventDefault(); e.returnValue = ''; } });
+
+  $('accesso').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('entra'); b.disabled = true; $('errAccesso').textContent = '';
+    token('password', { email: $('email').value.trim(), password: $('password').value })
+      .then(function () { $('password').value = ''; return apri(); })
+      .catch(function () { $('errAccesso').textContent = 'Email o password non corretti.'; })
+      .then(function () { b.disabled = false; });
+  });
+  $('esci').addEventListener('click', function () { fuori(''); });
+  if (sess) apri();
+})();
+</script>
+</body>
+</html>
