@@ -338,79 +338,131 @@
     rrender(); rauto();
   }
 
-  /* ---------- galleria lavori: foto caricate dal pannello + lightbox ---------- */
+  /* ---------- lavori: schede, visualizzatore a schermo intero, prima e dopo ---------- */
   var gal = $('#gal'), lb = $('#lbx');
   if (gal && lb && typeof lb.showModal === 'function') {
-    var gc = 0, gi = [];
-    var gshow = function (n) {
-      gc = (n + gi.length) % gi.length; var a = gi[gc], im = a.querySelector('img');
-      $('#lbxI').src = a.getAttribute('href'); $('#lbxI').alt = im ? im.alt : '';
-      $('#lbxC').textContent = a.getAttribute('data-cap') || '';
-    };
-    var visibili = function () { return $$('.gal-i', gal).filter(function (a) { return !a.hidden; }); };
-    gal.addEventListener('click', function (e) {
-      var a = e.target.closest('.gal-i'); if (!a) return;
-      e.preventDefault(); gi = visibili(); gshow(gi.indexOf(a)); lb.showModal();
-    });
-    $('#lbxX').addEventListener('click', function () { lb.close(); });
-    $('#lbxP').addEventListener('click', function () { gshow(gc - 1); });
-    $('#lbxS').addEventListener('click', function () { gshow(gc + 1); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
-    var x0 = null;
-    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 45) gshow(gc + (d < 0 ? 1 : -1)); }, { passive: true });
-    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') gshow(gc + 1); if (e.key === 'ArrowLeft') gshow(gc - 1); });
-
-    var SB = 'https://rxlrfkmmoqdowjzsipgj.supabase.co', SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4bHJma21tb3Fkb3dqenNpcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjkyMzUsImV4cCI6MjA5OTk0NTIzNX0.86OHaiTD7vyBkX-SgAlCFf0m4GxWobX26_Rz3oW2Ya8';
+    var SB = 'https://rxlrfkmmoqdowjzsipgj.supabase.co', SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4bHJma21tb3Fkb3dqenNpcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjkyMzUsImV4cCI6MjA5OTk0NTIzNX0.86OHaiTD7vyBkX-SgAlCFf0m4GxWobX26_Rz3oW2Ya8', PUB = SB + '/storage/v1/object/public/sito-lavori/';
+    var tutti = gal.hasAttribute('data-tutti');
     var leggi = function (q) { return fetch(SB + '/rest/v1/' + q, { headers: { apikey: SK } }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); };
-    Promise.all([leggi('sito_lavori?select=file,mini,didascalia,categoria,grande&order=ordine.desc&limit=100'), leggi('sito_categorie?select=nome&order=ordine.asc')])
-      .then(function (dati) {
-        var tutti = gal.hasAttribute('data-tutti');
-        var righe = dati[0]; if (!righe.length) { if (tutti) $('#vuoto').hidden = false; return; }
-        var filtro = '', quante = tutti ? 12 : 6, piu = null, pub = SB + '/storage/v1/object/public/sito-lavori/';
-        /* ogni foto tiene la sua forma: niente tagli */
-        var forma = function (a, i) { if (i.naturalWidth) a.style.setProperty('--r', (i.naturalWidth / i.naturalHeight).toFixed(4)); };
-        righe.forEach(function (x) {
-          var a = doc.createElement('a'), i = doc.createElement('img');
-          a.className = x.grande || righe.length === 1 ? 'gal-i gal-g' : 'gal-i'; a.href = pub + x.file;
-          a.setAttribute('data-cap', x.didascalia || ''); a.setAttribute('data-cat', x.categoria || '');
-          i.alt = x.didascalia || x.categoria || 'Lavoro realizzato da Ferari Impianti'; i.decoding = 'async';
-          i.addEventListener('load', function () { forma(a, i); });
-          i.src = pub + (x.grande || righe.length === 1 ? x.file : x.mini);
-          a.appendChild(i); gal.appendChild(a); if (i.complete) forma(a, i);
-        });
-        if (!tutti) {
-          var vai = doc.createElement('a'); vai.className = 'btn btn-ink gal-piu'; vai.href = '/lavori'; vai.textContent = 'Vedi tutti i lavori'; gal.after(vai);
-        }
-        var mostra = function () {
-          var n = 0, restano = false;
-          $$('.gal-i', gal).forEach(function (a) {
-            var ok = !filtro || a.getAttribute('data-cat') === filtro;
-            a.hidden = !ok || n >= quante; if (ok) { if (n >= quante) restano = true; n++; }
-          });
-          if (piu) piu.hidden = !restano;
-        };
-        if (tutti && righe.length > quante) {
-          piu = doc.createElement('button'); piu.type = 'button'; piu.className = 'btn btn-ink gal-piu'; piu.textContent = 'Mostra altre foto';
-          piu.addEventListener('click', function () { quante += 12; mostra(); }); gal.after(piu);
-        }
-        var usate = dati[1].map(function (c) { return c.nome; }).filter(function (n) { return righe.some(function (x) { return x.categoria === n; }); });
-        if (tutti && usate.length > 1) {
-          var barra = doc.createElement('div'); barra.className = 'gal-filtri'; barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', 'Filtra i lavori');
-          [''].concat(usate).forEach(function (n) {
-            var b = doc.createElement('button'); b.type = 'button'; b.textContent = n || 'Tutti'; b.setAttribute('aria-pressed', n ? 'false' : 'true');
-            b.addEventListener('click', function () {
-              filtro = n; quante = 12;
-              $$('button', barra).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-              mostra();
-            });
-            barra.appendChild(b);
-          });
-          gal.before(barra);
-        }
-        mostra();
-        $('#lavori').hidden = false;
+    var nodo = function (tag, cls, testo) { var e = doc.createElement(tag); if (cls) e.className = cls; if (testo) e.textContent = testo; return e; };
+    var img = function (src, alt, cls) { var i = doc.createElement('img'); i.decoding = 'async'; i.alt = alt || ''; if (cls) i.className = cls; i.src = src; return i; };
+    var aperto = null, pos = 0, lista = [];
+
+    /* ---- visualizzatore ---- */
+    var stage = $('#lbxStage'), strip = $('#lbxStrip'), contaFoto = $('#lbxN');
+    var mostraFoto = function (n) {
+      pos = (n + lista.length) % lista.length;
+      var f = lista[pos], alt = f.didascalia || aperto.titolo;
+      stage.textContent = ''; stage.appendChild(img(PUB + f.mini, '', 'lbx-bg')); stage.appendChild(img(PUB + f.file, alt, 'lbx-fg'));
+      contaFoto.textContent = (pos + 1) + ' / ' + lista.length;
+      $$('button', strip).forEach(function (b, k) { b.setAttribute('aria-current', k === pos ? 'true' : 'false'); if (k === pos) strip.scrollLeft = b.offsetLeft - strip.clientWidth / 2 + b.clientWidth / 2; });
+    };
+    var apri = function (p) {
+      aperto = p; lista = p.foto;
+      $('#lbxT').textContent = p.titolo; $('#lbxL').textContent = [p.categoria, p.localita].filter(Boolean).join(' · ');
+      $('#lbxC').textContent = p.testo || ''; $('#lbxC').hidden = !p.testo;
+      $('#lbxWa').href = 'https://wa.me/393926322720?text=' + encodeURIComponent('Buongiorno, ho visto sul sito il lavoro "' + p.titolo + '" e vorrei un preventivo per qualcosa di simile.');
+      var box = $('#lbxPD'); box.textContent = ''; box.hidden = true;
+      var prima = p.foto.filter(function (f) { return f.ruolo === 'prima'; })[0], dopo = p.foto.filter(function (f) { return f.ruolo === 'dopo'; })[0];
+      if (prima && dopo) {
+        var pd = nodo('div', 'pd'), d = img(PUB + dopo.file, 'Dopo il lavoro', 'pd-dopo'), a = img(PUB + prima.file, 'Prima del lavoro', 'pd-prima'), r = doc.createElement('input');
+        d.addEventListener('load', function () { pd.style.setProperty('--r', (d.naturalWidth / d.naturalHeight).toFixed(4)); });
+        r.type = 'range'; r.min = 0; r.max = 100; r.value = 50; r.setAttribute('aria-label', 'Trascina per confrontare prima e dopo');
+        r.addEventListener('input', function () { pd.style.setProperty('--p', r.value + '%'); });
+        pd.appendChild(d); pd.appendChild(a); pd.appendChild(nodo('span', 'pd-tag pd-a', 'Prima')); pd.appendChild(nodo('span', 'pd-tag pd-b', 'Dopo')); pd.appendChild(nodo('i', 'pd-linea')); pd.appendChild(r);
+        box.appendChild(nodo('h3', '', 'Prima e dopo')); box.appendChild(pd); box.hidden = false;
+      }
+      strip.textContent = ''; strip.hidden = lista.length < 2;
+      lista.forEach(function (f, k) {
+        var b = nodo('button'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (k + 1)); b.appendChild(img(PUB + f.mini));
+        b.addEventListener('click', function () { mostraFoto(k); }); strip.appendChild(b);
       });
+      $('#lbxP').hidden = $('#lbxS').hidden = contaFoto.hidden = lista.length < 2;
+      lb.showModal(); doc.documentElement.style.overflow = 'hidden'; $('#lbxBody').scrollTop = 0; mostraFoto(0);
+      if (history.replaceState) history.replaceState(null, '', '#lavoro-' + p.id);
+    };
+    lb.addEventListener('close', function () { doc.documentElement.style.overflow = ''; if (history.replaceState) history.replaceState(null, '', location.pathname); });
+    $('#lbxX').addEventListener('click', function () { lb.close(); });
+    $('#lbxP').addEventListener('click', function () { mostraFoto(pos - 1); });
+    $('#lbxS').addEventListener('click', function () { mostraFoto(pos + 1); });
+    lb.addEventListener('keydown', function (e) { if (e.target.type === 'range') return; if (e.key === 'ArrowRight') mostraFoto(pos + 1); if (e.key === 'ArrowLeft') mostraFoto(pos - 1); });
+    var x0 = null;
+    stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 45) mostraFoto(pos + (d < 0 ? 1 : -1)); }, { passive: true });
+
+    /* ---- schede ---- */
+    var scheda = function (p, k) {
+      var c = p.foto[0], b = nodo('button', 'lav'), media = nodo('span', 'lav-media'), info = nodo('span', 'lav-info');
+      b.type = 'button'; b.setAttribute('data-cat', p.categoria || ''); b.style.setProperty('--i', k % 6);
+      media.appendChild(img(PUB + c.mini, '', 'lav-bg'));
+      var fg = img(PUB + c.mini, p.titolo, 'lav-fg'); fg.loading = 'lazy'; fg.srcset = PUB + c.mini + ' 640w, ' + PUB + c.file + ' 1600w'; fg.sizes = '(max-width: 700px) 100vw, 640px'; media.appendChild(fg);
+      var tag = nodo('span', 'lav-tag');
+      if (p.foto.some(function (f) { return f.ruolo === 'prima'; }) && p.foto.some(function (f) { return f.ruolo === 'dopo'; })) tag.appendChild(nodo('em', 'oro', 'Prima e dopo'));
+      if (p.foto.length > 1) tag.appendChild(nodo('em', '', p.foto.length + ' foto'));
+      media.appendChild(tag);
+      info.appendChild(nodo('small', '', [p.categoria, p.localita].filter(Boolean).join(' · ')));
+      info.appendChild(nodo('strong', '', p.titolo));
+      info.appendChild(nodo('span', 'lav-vai', 'Guarda il lavoro'));
+      b.appendChild(media); b.appendChild(info);
+      b.addEventListener('click', function () { apri(p); });
+      return b;
+    };
+
+    Promise.all([
+      leggi('sito_progetti?select=id,titolo,localita,categoria,testo,in_home,foto:sito_lavori(file,mini,ruolo,didascalia,ordine)&visibile=eq.true&order=ordine.desc&limit=100'),
+      leggi('sito_categorie?select=nome&order=ordine.asc'),
+      leggi('sito_testi?select=chiave,valore')
+    ]).then(function (dati) {
+      var progetti = dati[0].filter(function (p) { return p.foto && p.foto.length; });
+      progetti.forEach(function (p) { p.foto.sort(function (a, b) { return a.ordine - b.ordine; }); });
+      var testi = {}; dati[2].forEach(function (t) { testi[t.chiave] = t.valore; });
+      if (testi.titolo) $('#t-lavori').textContent = testi.titolo;
+      if (testi.intro) { $('#lavIntro').textContent = testi.intro; $('#lavIntro').hidden = false; }
+      var suHome = progetti.filter(function (p) { return p.in_home; });
+      var elenco = tutti ? progetti : suHome.slice(0, 5);
+      if (!elenco.length) { if (tutti) $('#vuoto').hidden = false; return; }
+      var quante = tutti ? 9 : 5, filtro = '', piu = null;
+      elenco.forEach(function (p, k) { gal.appendChild(scheda(p, k)); });
+      var mostra = function () {
+        var n = 0, resto = false, primo = true;
+        $$('.lav', gal).forEach(function (a) {
+          var ok = !filtro || a.getAttribute('data-cat') === filtro;
+          a.hidden = !ok || n >= quante; if (ok) { if (n >= quante) resto = true; n++; }
+          a.classList.toggle('lav-top', !a.hidden && primo); if (!a.hidden) primo = false;
+        });
+        gal.setAttribute('data-quante', Math.min(n, quante));
+        if (piu) piu.hidden = !resto;
+      };
+      if (!tutti) { var vai = nodo('a', 'btn btn-ink gal-piu', 'Vedi tutti i lavori'); vai.href = '/lavori'; gal.after(vai); }
+      else if (elenco.length > quante) {
+        piu = nodo('button', 'btn btn-ink gal-piu', 'Mostra altri lavori'); piu.type = 'button';
+        piu.addEventListener('click', function () { quante += 9; mostra(); }); gal.after(piu);
+      }
+      var usate = dati[1].map(function (c) { return c.nome; }).filter(function (n) { return elenco.some(function (p) { return p.categoria === n; }); });
+      if (tutti && usate.length > 1) {
+        var barra = nodo('div', 'gal-filtri'); barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', 'Filtra i lavori');
+        [''].concat(usate).forEach(function (n) {
+          var f = nodo('button', '', n || 'Tutti'); f.type = 'button'; f.setAttribute('aria-pressed', n ? 'false' : 'true');
+          f.addEventListener('click', function () {
+            filtro = n; quante = 9;
+            $$('button', barra).forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
+            mostra();
+          });
+          barra.appendChild(f);
+        });
+        gal.before(barra);
+      }
+      mostra();
+      $('#lavori').hidden = false;
+      /* le schede entrano una dopo l'altra */
+      if (!reduce && 'IntersectionObserver' in window) {
+        gal.classList.add('anima');
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('su'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+        $$('.lav', gal).forEach(function (a) { io.observe(a); });
+      }
+      var m = location.hash.match(/^#lavoro-(.+)$/);
+      if (m) progetti.forEach(function (p) { if (p.id === m[1]) apri(p); });
+    });
   }
 
   /* ---------- zone: mappa interattiva ---------- */

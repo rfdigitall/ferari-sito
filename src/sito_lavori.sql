@@ -63,3 +63,43 @@ create policy sito_categorie_admin on public.sito_categorie for all to authentic
 grant select on public.sito_categorie to anon, authenticated;
 grant insert, update, delete on public.sito_categorie to authenticated;
 insert into public.sito_categorie (nome, ordine) values ('Elettrico',1),('Idraulico',2),('Climatizzazione',3),('Caldaie',4) on conflict (nome) do nothing;
+
+-- lavori come schede: piu' foto per lavoro, prima e dopo, testi modificabili
+create table if not exists public.sito_progetti (
+  id uuid primary key default gen_random_uuid(),
+  titolo text not null check (char_length(titolo) between 1 and 80),
+  localita text not null default '' check (char_length(localita) <= 60),
+  categoria text not null default '',
+  testo text not null default '' check (char_length(testo) <= 600),
+  visibile boolean not null default true,
+  in_home boolean not null default true,
+  ordine bigint not null default (extract(epoch from now())*1000)::bigint,
+  creato_il timestamptz not null default now()
+);
+alter table public.sito_lavori add column if not exists progetto_id uuid references public.sito_progetti(id) on delete cascade;
+alter table public.sito_lavori add column if not exists ruolo text not null default '' check (ruolo in ('','prima','dopo'));
+create table if not exists public.sito_testi (chiave text primary key check (chiave in ('titolo','intro')), valore text not null default '' check (char_length(valore) <= 220));
+
+alter table public.sito_progetti enable row level security;
+create policy sito_progetti_leggi on public.sito_progetti for select to anon, authenticated using (visibile);
+create policy sito_progetti_admin on public.sito_progetti for all to authenticated
+  using (exists (select 1 from public.sito_admin a where a.user_id = auth.uid()))
+  with check (exists (select 1 from public.sito_admin a where a.user_id = auth.uid()));
+alter table public.sito_testi enable row level security;
+create policy sito_testi_leggi on public.sito_testi for select to anon, authenticated using (true);
+create policy sito_testi_admin on public.sito_testi for all to authenticated
+  using (exists (select 1 from public.sito_admin a where a.user_id = auth.uid()))
+  with check (exists (select 1 from public.sito_admin a where a.user_id = auth.uid()));
+grant select on public.sito_progetti, public.sito_testi to anon, authenticated;
+grant insert, update, delete on public.sito_progetti, public.sito_testi to authenticated;
+
+-- le foto gia' caricate diventano un lavoro ciascuna
+do $$
+declare f record; n uuid;
+begin
+  for f in select * from public.sito_lavori where progetto_id is null loop
+    insert into public.sito_progetti (titolo, categoria, ordine)
+    values (coalesce(nullif(left(f.didascalia, 80), ''), 'Lavoro'), f.categoria, f.ordine) returning id into n;
+    update public.sito_lavori set progetto_id = n, ordine = 1 where id = f.id;
+  end loop;
+end $$;

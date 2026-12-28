@@ -29,7 +29,7 @@ const sezione = `<section class="section paper" id="lavori" aria-labelledby="t-l
         <p class="eyebrow mono">Lavori realizzati</p>
         <h1 class="h2" id="t-lavori">I nostri <em>lavori</em></h1>
       </div>
-      <div class="gal" id="gal" data-tutti></div>
+      <p class="lav-intro" id="lavIntro" hidden></p>\n      <div class="gal" id="gal" data-tutti></div>
       <p class="gal-vuoto" id="vuoto" hidden>Stiamo preparando le foto dei nostri lavori. Tornate presto.</p>
     </div>
     ${tra(home, '<dialog class="lbx"', '</dialog>')}</dialog>

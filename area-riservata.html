@@ -14,66 +14,80 @@
 :root{--navy:#11114d;--deep:#08082b;--amber:#ffbf06;--paper:#eceef6;--ink:#0a0a2c;--mut:#555a7c;--line:#dcdff0}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
-h1,h2{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:10px;font-weight:700;padding:.8rem 1.1rem;background:none}
-button:disabled{opacity:.5;cursor:default}
+h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;font-weight:700;padding:.7rem 1rem;background:#eef0fb}
+button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.primo{background:var(--amber);color:var(--deep);width:100%;font-size:1.05rem}
-input[type=email],input[type=password],input[type=text],select{display:block;width:100%;margin-top:.3rem;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:#f6f7fc;min-width:0}
+.primo{background:var(--amber);color:var(--deep);font-size:1.05rem}
+.largo{width:100%}
+.rosso{background:#fdeceb;color:#c5221f}
+input[type=email],input[type=password],input[type=text],select,textarea{display:block;width:100%;margin-top:.3rem;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:#f6f7fc;min-width:0}
+textarea{resize:vertical;min-height:96px}
 label{display:block;font-weight:700;font-size:.9rem}
-.msg{margin:.8rem 0 0;font-weight:600;min-height:1.4em}.err{color:#c5221f}.ok{color:#137a47}
-
-/* accesso */
-#accessoBox{min-height:100vh;display:grid;place-items:center;padding:1.4rem;background:var(--navy) linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)}
-#accesso{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:2rem 1.6rem 1.4rem;box-shadow:0 30px 80px rgba(0,0,0,.35);border-top:5px solid var(--amber)}
-#accesso img{display:block;margin:0 auto .6rem;width:96px;height:96px;background:var(--navy);border-radius:18px;object-fit:contain;padding:6px}
-#accesso h1{font-size:1.45rem;text-align:center}
-#accesso p.sub{text-align:center;color:var(--mut);margin:.3rem 0 1.4rem}
+.sub{color:var(--mut);margin:.2rem 0 1rem;font-size:.95rem}
+.err{color:#c5221f;font-weight:600}
+#accessoBox{min-height:100vh;display:grid;place-items:center;padding:1.4rem;background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px}
+#accesso{width:100%;max-width:400px;background:#fff;border-radius:20px;padding:2rem 1.6rem 1.4rem;box-shadow:0 30px 80px rgba(0,0,0,.35);border-top:5px solid var(--amber)}
+#accesso img{display:block;margin:0 auto .6rem;width:96px;height:96px;background:var(--navy);border-radius:20px;object-fit:contain;padding:6px}
+#accesso h1{font-size:1.45rem;text-align:center}#accesso .sub{text-align:center}
 #accesso label{margin-bottom:.9rem}
 .torna{display:block;text-align:center;margin-top:1rem;color:var(--mut);font-size:.92rem}
-
-/* pannello */
 header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:3px solid var(--amber)}
 .barra{max-width:1040px;margin:0 auto;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.8rem}
 .barra img{width:42px;height:42px;object-fit:contain}
-.barra div{flex:1;line-height:1.2}
-.barra b{font-family:"Montserrat",sans-serif;display:block}.barra span{font-size:.85rem;color:#c9cbe8}
-.barra a,.barra button{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:.45rem .75rem;font-size:.9rem;text-decoration:none;font-weight:600}
-main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
-.card{background:#fff;border-radius:16px;padding:1.3rem;box-shadow:0 10px 34px rgba(10,10,44,.08)}
-.card h2,.titolo h2{font-size:1.15rem}
-.sub2{color:var(--mut);margin:.2rem 0 1rem;font-size:.95rem}
-#zona{display:block;border:2px dashed #b9bedc;border-radius:14px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:#f8f9fe;transition:border-color .2s,background .2s}
+.barra div{flex:1;line-height:1.25;min-width:0}
+.barra b{font-family:"Montserrat",sans-serif;display:block}.barra span{font-size:.82rem;color:#c9cbe8;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra a,.barra button{color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:.45rem .75rem;font-size:.9rem;text-decoration:none;font-weight:600}
+nav.tab{max-width:1040px;margin:1.1rem auto 0;padding:0 1.1rem;display:flex;gap:.4rem}
+nav.tab button{flex:1;background:#fff;color:var(--mut)}
+nav.tab button[aria-selected=true]{background:var(--navy);color:#fff}
+main{max-width:1040px;margin:0 auto;padding:1.1rem 1.1rem 5rem}
+.card{background:#fff;border-radius:16px;padding:1.3rem;box-shadow:0 10px 34px rgba(10,10,44,.08);margin-bottom:1.1rem}
+.card h2{font-size:1.15rem}
+.card label{margin-bottom:.9rem}
+#nuovo{display:block;width:100%;padding:1.1rem;font-size:1.15rem;margin-bottom:1.1rem;box-shadow:0 12px 30px rgba(255,191,6,.35)}
+#elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.lav{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(10,10,44,.08);display:flex;flex-direction:column}
+.lav.nascosto .cop{opacity:.4}
+.cop{position:relative;aspect-ratio:4/3;background:var(--deep);cursor:pointer}
+.cop img{width:100%;height:100%;object-fit:contain}
+.maniglia{position:absolute;top:.6rem;left:.6rem;width:42px;height:42px;padding:0;background:rgba(8,8,43,.8);color:#fff;font-size:1.2rem;touch-action:none;cursor:grab;border-radius:10px}
+.stato{position:absolute;top:.6rem;right:.6rem;font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:99px;background:var(--amber);color:var(--deep)}
+.testo{padding:.8rem .9rem;flex:1}.testo small{color:var(--mut);font-weight:600}.testo strong{display:block;font-family:"Montserrat",sans-serif;font-size:1.05rem;line-height:1.3}
+.azioni{display:flex;gap:.4rem;padding:0 .9rem .9rem}.azioni button{flex:1;font-size:.9rem;padding:.6rem .4rem}
+.trascinato{opacity:.55;outline:3px solid var(--amber)}
+.vuoto{grid-column:1/-1;text-align:center;color:var(--mut);padding:2.6rem 1rem;border:2px dashed #b9bedc;border-radius:16px}
+#foglio{border:0;padding:0;margin:0 auto;width:min(720px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:none;background:var(--paper);color:var(--ink)}
+#foglio::backdrop{background:rgba(8,8,43,.7)}
+#foglio[open]{display:flex;flex-direction:column}
+.f-testa,.f-piede{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;background:#fff}
+.f-testa{border-bottom:1px solid var(--line)}.f-testa h2{flex:1;font-size:1.1rem}
+.f-piede{border-top:1px solid var(--line);flex-wrap:wrap}.f-piede .primo{flex:1}
+.f-corpo{flex:1;overflow-y:auto;padding:1rem}
+#zona{display:block;border:2px dashed #b9bedc;border-radius:14px;padding:1.3rem 1rem;text-align:center;cursor:pointer;background:#f8f9fe;margin:0}
 #zona.sopra,#zona:hover{border-color:var(--navy);background:#eef0fb}
-#zona svg{width:40px;height:40px;color:var(--navy)}
-#zona strong{display:block;font-size:1.1rem}#zona small{color:var(--mut)}
+#zona strong{display:block;font-size:1.1rem}#zona small{color:var(--mut);font-weight:400}
 #files{position:absolute;opacity:0;width:1px;height:1px}
-#coda{display:grid;gap:.8rem;margin:1rem 0}
-.voce{display:grid;grid-template-columns:96px 1fr auto;gap:.8rem;align-items:start;border:1px solid var(--line);border-radius:12px;padding:.7rem}
-.voce img{width:96px;height:96px;object-fit:contain;background:#eef0fb;border-radius:8px}
-.campi{display:grid;gap:.1rem}.campi input,.campi select{margin-top:.35rem;padding:.55rem .7rem;font-size:.95rem}
-.x{color:var(--mut);font-size:1.4rem;line-height:1;padding:.2rem .4rem}
-#barraProg{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:.9rem}
-#barraProg i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
-.titolo{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:2rem 0 1rem}
-.titolo span{color:var(--mut);font-weight:600}
-#elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
-.foto{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(10,10,44,.08);display:flex;flex-direction:column}
-.foto img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e4e7f5;cursor:grab}
-.foto.presa{opacity:.45}.foto.sopra{outline:3px solid var(--amber)}
-.azioni{flex-wrap:wrap}.azioni button.on{background:var(--navy);color:#fff}
-#cats{display:grid;gap:.5rem;margin-bottom:.9rem}.cat{display:flex;gap:.4rem;align-items:center}.cat input{margin:0;flex:1}
-.cat button,#catAdd{background:#eef0fb;padding:.55rem .75rem}.cat .via{background:#fdeceb;color:#c5221f}
-.nuova{display:flex;gap:.5rem}.nuova input{margin:0;flex:1}
-.card+.card{margin-top:1.2rem}
-.foto .campi{padding:.3rem .8rem .5rem}
-.azioni{display:flex;gap:.4rem;padding:0 .8rem .8rem;margin-top:auto}
-.azioni button{flex:1;padding:.55rem .4rem;font-size:.88rem;background:#eef0fb}
-.azioni .via{background:#fdeceb;color:#c5221f}
-.vuoto{grid-column:1/-1;text-align:center;color:var(--mut);padding:2.4rem 1rem;border:1px dashed #b9bedc;border-radius:14px}
-#avviso{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--deep);color:#fff;padding:.7rem 1.1rem;border-radius:99px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);white-space:nowrap;z-index:9}
-@media(max-width:560px){.voce{grid-template-columns:72px 1fr auto}.voce img{width:72px;height:72px}.barra a{display:none}}
+#foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:.9rem 0}
+.ft{border-radius:12px;overflow:hidden;background:#fff;border:1.5px solid var(--line)}
+.ft .vis{position:relative;aspect-ratio:1;background:var(--deep)}
+.ft img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ft .maniglia{width:36px;height:36px;top:.35rem;left:.35rem}
+.ft .x{position:absolute;top:.35rem;right:.35rem;width:36px;height:36px;padding:0;background:rgba(8,8,43,.8);color:#fff;font-size:1.3rem}
+.ft .cp{position:absolute;bottom:.35rem;left:.35rem;font-size:.7rem;font-weight:700;padding:.2rem .5rem;border-radius:99px;background:var(--amber);color:var(--deep);display:none}
+.ft:first-child .cp{display:block}
+.ft .ruoli{display:flex}.ft .ruoli button{flex:1;border-radius:0;padding:.55rem .2rem;font-size:.82rem;background:#fff;color:var(--mut)}
+.ft .ruoli button[aria-pressed=true]{background:var(--navy);color:#fff}
+.due{display:grid;gap:0 .8rem}@media(min-width:560px){.due{grid-template-columns:1fr 1fr}}
+.interr{display:flex;align-items:center;gap:.7rem;margin:.2rem 0 .7rem;font-weight:600;font-size:1rem}
+.interr input{width:22px;height:22px;accent-color:var(--navy)}
+.prog{height:8px;width:100%;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+#cats{display:grid;gap:.5rem;margin-bottom:.9rem}.cat{display:flex;gap:.4rem;align-items:center}.cat input{margin:0!important;flex:1}
+.nuova{display:flex;gap:.5rem}.nuova input{margin:0!important;flex:1}
+#avviso{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--deep);color:#fff;padding:.7rem 1.1rem;border-radius:99px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center;z-index:9}
+#foglio #avviso{bottom:auto;top:.7rem}
+@media(max-width:560px){.barra a{display:none}}
 </style>
 </head>
 <body>
@@ -82,11 +96,11 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
   <form id="accesso">
     <img src="img/mark-96.webp" alt="">
     <h1>Area riservata</h1>
-    <p class="sub">Ferari Impianti · gestione delle foto</p>
+    <p class="sub">Ferari Impianti · i vostri lavori sul sito</p>
     <label>Email<input type="email" id="email" autocomplete="username" required></label>
     <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
-    <button class="primo" id="entra">Accedi</button>
-    <p class="msg err" id="errAccesso" role="alert"></p>
+    <button class="primo largo" id="entra">Accedi</button>
+    <p class="err" id="errAccesso" role="alert"></p>
     <a class="torna" href="/">Torna al sito</a>
   </form>
 </div>
@@ -95,34 +109,66 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
   <header><div class="barra">
     <img src="img/mark-96.webp" alt="">
     <div><b>Area riservata</b><span id="chi"></span></div>
-    <a href="/#lavori" target="_blank" rel="noopener">Vedi il sito</a>
+    <a href="/lavori" target="_blank" rel="noopener">Vedi il sito</a>
     <button type="button" id="esci">Esci</button>
   </div></header>
+  <nav class="tab" role="tablist">
+    <button type="button" role="tab" data-tab="lavori" aria-selected="true">Lavori</button>
+    <button type="button" role="tab" data-tab="categorie" aria-selected="false">Categorie</button>
+    <button type="button" role="tab" data-tab="testi" aria-selected="false">Testi</button>
+  </nav>
   <main>
-    <section class="card">
-      <h2>Aggiungi foto</h2>
-      <p class="sub2">Meglio in orizzontale e ben illuminate. Evita volti, targhe e numeri civici dei clienti.</p>
-      <label id="zona" for="files">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <strong>Scegli le foto</strong><small>dal telefono o trascinale qui</small>
-      </label>
-      <input type="file" id="files" accept="image/*" multiple>
-      <div id="coda"></div>
-      <button type="button" class="primo" id="pubblica" disabled>Pubblica sul sito</button>
-      <div id="barraProg" hidden><i></i></div>
-      <p class="msg" id="stato" role="status"></p>
+    <section id="t-lavori">
+      <button type="button" class="primo" id="nuovo">+ Nuovo lavoro</button>
+      <p class="sub">Tenete premuto su ⠿ e trascinate per cambiare l'ordine. Il primo è quello che si vede più grande.</p>
+      <div id="elenco"></div>
     </section>
-    <section class="card">
-      <h2>Categorie</h2>
-      <p class="sub2">Decidete voi i nomi e l'ordine. Sul sito diventano i pulsanti per filtrare le foto.</p>
-      <div id="cats"></div>
-      <form class="nuova" id="nuovaCat"><input type="text" id="catNome" maxlength="30" placeholder="Nuova categoria, es. Bagni" aria-label="Nuova categoria"><button id="catAdd">Aggiungi</button></form>
+    <section id="t-categorie" hidden>
+      <div class="card">
+        <h2>Categorie</h2>
+        <p class="sub">Decidete voi i nomi e l'ordine. Sul sito diventano i pulsanti per filtrare i lavori.</p>
+        <div id="cats"></div>
+        <form class="nuova" id="nuovaCat"><input type="text" id="catNome" maxlength="30" placeholder="Nuova categoria, es. Bagni" aria-label="Nuova categoria"><button>Aggiungi</button></form>
+      </div>
     </section>
-    <div class="titolo"><h2>Foto pubblicate</h2><span id="conta"></span></div>
-    <p class="sub2">Per cambiare posto trascinate la foto (dal computer) o usate Prima / Dopo. "Grande" la mostra a tutta larghezza.</p>
-    <div id="elenco"></div>
+    <section id="t-testi" hidden>
+      <form class="card" id="testi">
+        <h2>Testi della sezione</h2>
+        <p class="sub">Se li lasciate vuoti, resta il testo di partenza.</p>
+        <label>Titolo<input type="text" id="tTitolo" maxlength="60" placeholder="I nostri lavori"></label>
+        <label>Frase sotto il titolo<textarea id="tIntro" maxlength="220" placeholder="Es. Impianti nuovi e riparazioni fatti tra Zocca, Modena e Bologna."></textarea></label>
+        <button class="primo largo">Salva i testi</button>
+      </form>
+    </section>
   </main>
 </div>
+
+<dialog id="foglio" aria-labelledby="fTit">
+  <div class="f-testa"><h2 id="fTit">Nuovo lavoro</h2><button type="button" id="fChiudi">Chiudi</button></div>
+  <div class="f-corpo">
+    <div class="card">
+      <label id="zona" for="files"><strong>+ Aggiungi foto</strong><small>Anche più di una. La prima è la copertina. Niente volti, targhe o numeri civici.</small></label>
+      <input type="file" id="files" accept="image/*" multiple>
+      <div id="foto"></div>
+      <p class="sub" style="margin:0">Segnate una foto come <b>Prima</b> e una come <b>Dopo</b>: sul sito compare il confronto da trascinare.</p>
+    </div>
+    <div class="card">
+      <label>Titolo del lavoro<input type="text" id="pTitolo" maxlength="80" placeholder="Es. Rifacimento bagno completo"></label>
+      <div class="due">
+        <label>Località<input type="text" id="pLuogo" maxlength="60" placeholder="Es. Zocca (MO)"></label>
+        <label>Categoria<select id="pCat"></select></label>
+      </div>
+      <label>Racconto del lavoro (facoltativo)<textarea id="pTesto" maxlength="600" placeholder="Cosa c'era, cosa avete fatto, in quanto tempo."></textarea></label>
+      <label class="interr"><input type="checkbox" id="pVisibile" checked> Visibile sul sito</label>
+      <label class="interr"><input type="checkbox" id="pHome" checked> Mostra anche in prima pagina</label>
+    </div>
+  </div>
+  <div class="f-piede">
+    <div class="prog" id="prog" hidden><i></i></div>
+    <button type="button" class="rosso" id="pElimina" hidden>Elimina</button>
+    <button type="button" class="primo" id="pSalva">Pubblica il lavoro</button>
+  </div>
+</dialog>
 <div id="avviso" role="status" hidden></div>
 
 <script>
@@ -130,12 +176,14 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
   'use strict';
   var BASE = 'https://rxlrfkmmoqdowjzsipgj.supabase.co';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4bHJma21tb3Fkb3dqenNpcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjkyMzUsImV4cCI6MjA5OTk0NTIzNX0.86OHaiTD7vyBkX-SgAlCFf0m4GxWobX26_Rz3oW2Ya8';
-  var cats = [];
   var $ = function (id) { return document.getElementById(id); };
+  var tutti = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var el = function (tag, cls, testo) { var e = document.createElement(tag); if (cls) e.className = cls; if (testo) e.textContent = testo; return e; };
-  var sess = null, coda = [], foto = [], occupato = false, tAvviso, presa = -1;
+  var bottone = function (cls, testo, etichetta) { var b = el('button', cls, testo); b.type = 'button'; if (etichetta) b.setAttribute('aria-label', etichetta); return b; };
+  var sess = null, cats = [], lavori = [], bozza = null, occupato = false, sporco = false, tAvviso;
   try { sess = JSON.parse(localStorage.getItem('ferari_area') || 'null'); } catch (e) {}
 
+  /* ---------- collegamento ---------- */
   function salva(s) { sess = s; try { s ? localStorage.setItem('ferari_area', JSON.stringify(s)) : localStorage.removeItem('ferari_area'); } catch (e) {} }
   function token(tipo, corpo) {
     return fetch(BASE + '/auth/v1/token?grant_type=' + tipo, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
@@ -150,132 +198,149 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
       return fetch(BASE + percorso, opz).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
     });
   }
-  function scrivi(metodo, percorso, corpo) { return api(percorso, { method: metodo, headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(corpo) }); }
+  function leggi(q) { return api('/rest/v1/' + q).then(function (r) { return r.json(); }); }
+  function scrivi(metodo, q, corpo, preferenza) { return api('/rest/v1/' + q, { method: metodo, headers: { 'Content-Type': 'application/json', Prefer: preferenza || 'return=minimal' }, body: corpo ? JSON.stringify(corpo) : undefined }); }
   function url(f) { return BASE + '/storage/v1/object/public/sito-lavori/' + f; }
-  function avviso(t) { var a = $('avviso'); a.textContent = t; a.hidden = false; clearTimeout(tAvviso); tAvviso = setTimeout(function () { a.hidden = true; }, 2600); }
+  function togliFile(nomi) { return nomi.length ? api('/storage/v1/object/sito-lavori', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: nomi }) }).catch(function () {}) : Promise.resolve(); }
+  function avviso(t) { var a = $('avviso'); a.textContent = t; a.hidden = false; if ($('foglio').open) $('foglio').appendChild(a); else document.body.appendChild(a); clearTimeout(tAvviso); tAvviso = setTimeout(function () { a.hidden = true; }, 3000); }
+  function errore() { avviso('Non riuscito. Controllate la connessione e riprovate.'); }
 
+  /* ---------- accesso ---------- */
   function mostra(dentro) { $('accessoBox').hidden = dentro; $('pannello').hidden = !dentro; }
   function fuori(testo) { salva(null); mostra(false); $('errAccesso').textContent = testo || ''; }
   function apri() {
-    return api('/rest/v1/sito_admin?select=user_id&user_id=eq.' + sess.uid).then(function (r) { return r.json(); }).then(function (a) {
+    return leggi('sito_admin?select=user_id&user_id=eq.' + sess.uid).then(function (a) {
       if (!a.length) return fuori('Questo utente non è autorizzato.');
-      $('chi').textContent = sess.email; mostra(true); return categorie().then(elenco);
+      $('chi').textContent = sess.email; mostra(true); return ricarica().then(caricaTesti);
     }).catch(function () { fuori('Accedi di nuovo.'); });
   }
-
-  function opzioni(s, valore) {
-    s.textContent = '';
-    [''].concat(cats.map(function (c) { return c.nome; })).forEach(function (n) { var o = el('option', '', n || 'Senza categoria'); o.value = n; s.appendChild(o); });
-    s.value = valore || '';
-  }
-  function selettore(valore) { var s = el('select'); s.setAttribute('aria-label', 'Categoria'); opzioni(s, valore); return s; }
-  function categorie() {
-    return api('/rest/v1/sito_categorie?select=id,nome,ordine&order=ordine.asc').then(function (r) { return r.json(); }).then(function (r) {
-      cats = r; disegnaCat();
-      coda.forEach(function (v) { opzioni(v.tipo, v.tipo.value); });
-    });
-  }
-  function ricarica() { return categorie().then(elenco); }
-  function errore() { avviso('Non riuscito, riprova'); ricarica().catch(function () {}); }
-  function disegnaCat() {
-    var box = $('cats'); box.textContent = '';
-    cats.forEach(function (c, n) {
-      var r = el('div', 'cat'), i = el('input'), su = el('button', '', '\u2191'), giu = el('button', '', '\u2193'), via = el('button', 'via', '\u00d7');
-      i.type = 'text'; i.maxLength = 30; i.value = c.nome; i.setAttribute('aria-label', 'Nome categoria');
-      su.type = giu.type = via.type = 'button'; su.disabled = !n; giu.disabled = n === cats.length - 1;
-      su.setAttribute('aria-label', 'Sposta su'); giu.setAttribute('aria-label', 'Sposta giu'); via.setAttribute('aria-label', 'Elimina categoria');
-      i.addEventListener('change', function () {
-        var nuovo = i.value.trim();
-        if (!nuovo || cats.some(function (x) { return x !== c && x.nome.toLowerCase() === nuovo.toLowerCase(); })) { i.value = c.nome; return avviso('Nome vuoto o già usato'); }
-        scrivi('PATCH', '/rest/v1/sito_categorie?id=eq.' + c.id, { nome: nuovo })
-          .then(function () { return scrivi('PATCH', '/rest/v1/sito_lavori?categoria=eq.' + encodeURIComponent(c.nome), { categoria: nuovo }); })
-          .then(ricarica).then(function () { avviso('Salvato'); }, errore);
-      });
-      function sposta(d) {
-        var a = cats.slice(), t = a[n]; a[n] = a[n + d]; a[n + d] = t;
-        Promise.all(a.map(function (x, k) { return scrivi('PATCH', '/rest/v1/sito_categorie?id=eq.' + x.id, { ordine: k + 1 }); })).then(categorie).catch(errore);
-      }
-      su.addEventListener('click', function () { sposta(-1); }); giu.addEventListener('click', function () { sposta(1); });
-      via.addEventListener('click', function () {
-        if (!confirm('Eliminare la categoria "' + c.nome + '"? Le foto restano sul sito.')) return;
-        api('/rest/v1/sito_categorie?id=eq.' + c.id, { method: 'DELETE' })
-          .then(function () { return scrivi('PATCH', '/rest/v1/sito_lavori?categoria=eq.' + encodeURIComponent(c.nome), { categoria: '' }); })
-          .then(ricarica).then(function () { avviso('Categoria eliminata'); }, errore);
-      });
-      r.appendChild(i); r.appendChild(su); r.appendChild(giu); r.appendChild(via); box.appendChild(r);
-    });
-  }
-  $('nuovaCat').addEventListener('submit', function (e) {
-    e.preventDefault(); var n = $('catNome').value.trim(); if (!n) return;
-    if (cats.some(function (x) { return x.nome.toLowerCase() === n.toLowerCase(); })) return avviso('Esiste già');
-    scrivi('POST', '/rest/v1/sito_categorie', { nome: n, ordine: cats.length + 1 }).then(function () { $('catNome').value = ''; return categorie().then(disegna); }).then(function () { avviso('Categoria aggiunta'); }, errore);
+  $('accesso').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('entra'); b.disabled = true; $('errAccesso').textContent = '';
+    token('password', { email: $('email').value.trim(), password: $('password').value })
+      .then(function () { $('password').value = ''; return apri(); })
+      .catch(function () { $('errAccesso').textContent = 'Email o password non corretti.'; })
+      .then(function () { b.disabled = false; });
   });
-  /* nuovo ordine delle foto: salva solo quelle che cambiano */
-  function sposta(da, a) {
-    if (a < 0 || a >= foto.length || da === a) return;
-    var x = foto.splice(da, 1)[0]; foto.splice(a, 0, x); disegna();
-    var cambi = [];
-    foto.forEach(function (f, k) { var o = (foto.length - k) * 1000; if (f.ordine !== o) { f.ordine = o; cambi.push(scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + f.id, { ordine: o })); } });
-    Promise.all(cambi).then(function () { avviso('Ordine salvato'); }, errore);
-  }
-  function campoTesto(valore) { var i = el('input'); i.type = 'text'; i.maxLength = 120; i.value = valore || ''; i.placeholder = 'Descrizione, es. Quadro nuovo a Zocca'; i.setAttribute('aria-label', 'Descrizione'); return i; }
+  $('esci').addEventListener('click', function () { fuori(''); });
+  tutti('nav.tab button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tutti('nav.tab button').forEach(function (o) { o.setAttribute('aria-selected', o === b ? 'true' : 'false'); $('t-' + o.dataset.tab).hidden = o !== b; });
+    });
+  });
 
-  /* foto pubblicate */
-  function elenco() {
-    return api('/rest/v1/sito_lavori?select=id,file,mini,didascalia,categoria,ordine,grande&order=ordine.desc').then(function (r) { return r.json(); }).then(function (righe) { foto = righe; disegna(); });
+  /* ---------- trascinamento (dito o mouse) ---------- */
+  function ordinabile(box, sel, fine) {
+    box.addEventListener('pointerdown', function (e) {
+      var m = e.target.closest('.maniglia'); if (!m || !box.contains(m)) return;
+      var item = m.closest(sel); e.preventDefault(); item.classList.add('trascinato'); m.setPointerCapture && m.setPointerCapture(e.pointerId);
+      var muovi = function (ev) {
+        var sotto = document.elementFromPoint(ev.clientX, ev.clientY), t = sotto && sotto.closest(sel);
+        var scorre = box.closest('.f-corpo') || document.scrollingElement;
+        if (ev.clientY < 90) scorre.scrollTop -= 14; else if (ev.clientY > innerHeight - 90) scorre.scrollTop += 14;
+        if (!t || t === item || t.parentNode !== box) return;
+        var tutteLe = tutti(sel, box);
+        box.insertBefore(item, tutteLe.indexOf(t) > tutteLe.indexOf(item) ? t.nextSibling : t);
+      };
+      /* l'elemento si sposta nel DOM mentre lo si trascina: gli eventi si ascoltano sulla finestra */
+      var molla = function () { window.removeEventListener('pointermove', muovi); window.removeEventListener('pointerup', molla); window.removeEventListener('pointercancel', molla); item.classList.remove('trascinato'); fine(); };
+      window.addEventListener('pointermove', muovi); window.addEventListener('pointerup', molla); window.addEventListener('pointercancel', molla);
+    });
+  }
+
+  /* ---------- elenco lavori ---------- */
+  function ricarica() {
+    return Promise.all([
+      leggi('sito_categorie?select=id,nome,ordine&order=ordine.asc'),
+      leggi('sito_progetti?select=id,titolo,localita,categoria,testo,visibile,in_home,ordine,foto:sito_lavori(id,file,mini,ruolo,ordine)&order=ordine.desc')
+    ]).then(function (d) {
+      cats = d[0]; lavori = d[1];
+      lavori.forEach(function (p) { p.foto = (p.foto || []).sort(function (a, b) { return a.ordine - b.ordine; }); });
+      disegnaCat(); disegna();
+    });
   }
   function disegna() {
     var box = $('elenco'); box.textContent = '';
-    $('conta').textContent = foto.length ? foto.length + (foto.length === 1 ? ' foto' : ' foto online') : '';
-    if (!foto.length) { box.appendChild(el('p', 'vuoto', 'Ancora nessuna foto. La sezione "Lavori" comparirà sul sito con la prima.')); return; }
-    foto.forEach(function (x, n) {
-      var c = el('article', 'foto'), i = el('img'), campi = el('div', 'campi'), tipo = selettore(x.categoria), testo = campoTesto(x.didascalia), az = el('div', 'azioni');
-      i.src = url(x.mini); i.alt = x.didascalia || 'Foto'; i.loading = 'lazy';
-      function aggiorna() {
-        scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + x.id, { categoria: tipo.value, didascalia: testo.value.trim() })
-          .then(function () { x.categoria = tipo.value; x.didascalia = testo.value.trim(); avviso('Salvato'); }).catch(function () { avviso('Non salvato, riprova'); });
-      }
-      tipo.addEventListener('change', aggiorna); testo.addEventListener('change', aggiorna);
-      var prima = el('button', '', '\u2190 Prima'), dopo = el('button', '', 'Dopo \u2192'), grande = el('button', x.grande ? 'on' : '', 'Grande');
-      prima.type = dopo.type = grande.type = 'button'; prima.disabled = !n; dopo.disabled = n === foto.length - 1; grande.setAttribute('aria-pressed', x.grande ? 'true' : 'false');
-      prima.addEventListener('click', function () { sposta(n, n - 1); }); dopo.addEventListener('click', function () { sposta(n, n + 1); });
-      grande.addEventListener('click', function () {
-        scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + x.id, { grande: !x.grande }).then(function () { x.grande = !x.grande; disegna(); avviso('Salvato'); }, errore);
-      });
-      i.draggable = true;
-      i.addEventListener('dragstart', function (e) { presa = n; c.classList.add('presa'); e.dataTransfer.setData('text/plain', x.id); });
-      i.addEventListener('dragend', function () { presa = -1; c.classList.remove('presa'); });
-      c.addEventListener('dragover', function (e) { if (presa < 0) return; e.preventDefault(); c.classList.add('sopra'); });
-      c.addEventListener('dragleave', function () { c.classList.remove('sopra'); });
-      c.addEventListener('drop', function (e) { if (presa < 0) return; e.preventDefault(); c.classList.remove('sopra'); var da = presa; presa = -1; sposta(da, n); });
-      var via = el('button', 'via', 'Togli'); via.type = 'button';
-      via.addEventListener('click', function () {
-        if (!confirm('Togliere questa foto dal sito?')) return;
-        via.disabled = true;
-        api('/rest/v1/sito_lavori?id=eq.' + x.id, { method: 'DELETE' })
-          .then(function () { return api('/storage/v1/object/sito-lavori', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: [x.file, x.mini] }) }).catch(function () {}); })
-          .then(elenco).then(function () { avviso('Foto tolta'); }).catch(function () { via.disabled = false; avviso('Non riuscito, riprova'); });
-      });
-      campi.appendChild(tipo); campi.appendChild(testo); az.appendChild(prima); az.appendChild(dopo); az.appendChild(grande); az.appendChild(via);
-      c.appendChild(i); c.appendChild(campi); c.appendChild(az); box.appendChild(c);
+    if (!lavori.length) { box.appendChild(el('p', 'vuoto', 'Ancora nessun lavoro. Premete "Nuovo lavoro" per pubblicare il primo.')); return; }
+    lavori.forEach(function (p) {
+      var c = el('article', 'lav' + (p.visibile ? '' : ' nascosto')); c.dataset.id = p.id;
+      var cop = el('div', 'cop'), i = el('img'); i.alt = ''; i.loading = 'lazy'; if (p.foto[0]) i.src = url(p.foto[0].mini);
+      var m = bottone('maniglia', '⠿', 'Trascina per cambiare ordine');
+      cop.appendChild(i); cop.appendChild(m); if (!p.visibile) cop.appendChild(el('span', 'stato', 'Nascosto'));
+      cop.addEventListener('click', function (e) { if (!e.target.closest('.maniglia')) editor(p); });
+      var t = el('div', 'testo');
+      t.appendChild(el('small', '', [p.categoria, p.localita, p.foto.length + ' foto'].filter(Boolean).join(' · ')));
+      t.appendChild(el('strong', '', p.titolo));
+      var az = el('div', 'azioni'), mod = bottone('', 'Modifica'), vis = bottone('', p.visibile ? 'Nascondi' : 'Mostra');
+      mod.addEventListener('click', function () { editor(p); });
+      vis.addEventListener('click', function () { vis.disabled = true; scrivi('PATCH', 'sito_progetti?id=eq.' + p.id, { visibile: !p.visibile }).then(ricarica).then(function () { avviso(p.visibile ? 'Ora è nascosto' : 'Ora è visibile'); }, errore); });
+      az.appendChild(mod); az.appendChild(vis);
+      c.appendChild(cop); c.appendChild(t); c.appendChild(az); box.appendChild(c);
     });
   }
+  ordinabile($('elenco'), '.lav', function () {
+    var ids = tutti('.lav', $('elenco')).map(function (c) { return c.dataset.id; }), cambi = [];
+    lavori.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+    lavori.forEach(function (p, k) { var o = (lavori.length - k) * 1000; if (p.ordine !== o) { p.ordine = o; cambi.push(scrivi('PATCH', 'sito_progetti?id=eq.' + p.id, { ordine: o })); } });
+    if (cambi.length) Promise.all(cambi).then(function () { avviso('Ordine salvato'); }, errore);
+  });
 
-  /* foto da pubblicare */
+  /* ---------- scheda di un lavoro ---------- */
+  function uuid() { return crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); }
+  function opzioni(valore) {
+    var s = $('pCat'); s.textContent = '';
+    [''].concat(cats.map(function (c) { return c.nome; })).forEach(function (n) { var o = el('option', '', n || 'Scegli'); o.value = n; s.appendChild(o); });
+    s.value = valore || '';
+  }
+  function editor(p) {
+    bozza = p ? { id: p.id, nuovo: false, foto: p.foto.map(function (f) { return Object.assign({}, f); }), tolte: [] } : { id: uuid(), nuovo: true, foto: [], tolte: [] };
+    $('fTit').textContent = p ? 'Modifica il lavoro' : 'Nuovo lavoro';
+    $('pTitolo').value = p ? p.titolo : ''; $('pLuogo').value = p ? p.localita : ''; $('pTesto').value = p ? p.testo : '';
+    $('pVisibile').checked = p ? p.visibile : true; $('pHome').checked = p ? p.in_home : true; opzioni(p ? p.categoria : '');
+    $('pElimina').hidden = !p; $('pSalva').textContent = p ? 'Salva le modifiche' : 'Pubblica il lavoro'; $('prog').hidden = true; sporco = false;
+    $('foto').textContent = ''; bozza.foto.forEach(tessera);
+    $('foglio').showModal(); document.querySelector('.f-corpo').scrollTop = 0;
+  }
+  function tessera(f) {
+    var t = el('div', 'ft'), vis = el('div', 'vis'), i = el('img'), m = bottone('maniglia', '⠿', 'Trascina per cambiare posto'), x = bottone('x', '×', 'Togli questa foto'), ruoli = el('div', 'ruoli');
+    i.alt = ''; i.src = f.file && !f.nuova ? url(f.mini) : URL.createObjectURL(f.nuova);
+    t._foto = f; vis.appendChild(i); vis.appendChild(m); vis.appendChild(x); vis.appendChild(el('span', 'cp', 'Copertina'));
+    ['prima', 'dopo'].forEach(function (r) {
+      var b = bottone('', r === 'prima' ? 'Prima' : 'Dopo'); b.dataset.r = r; b.setAttribute('aria-pressed', f.ruolo === r ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        var era = f.ruolo === r;
+        bozza.foto.forEach(function (o) { if (o.ruolo === r) o.ruolo = ''; });
+        f.ruolo = era ? '' : r; sporco = true;
+        tutti('.ft', $('foto')).forEach(function (q) { tutti('.ruoli button', q).forEach(function (k) { k.setAttribute('aria-pressed', q._foto.ruolo === k.dataset.r ? 'true' : 'false'); }); });
+      });
+      ruoli.appendChild(b);
+    });
+    x.addEventListener('click', function () {
+      if (occupato) return;
+      bozza.foto.splice(bozza.foto.indexOf(f), 1); if (f.id) bozza.tolte.push(f); t.remove(); sporco = true;
+    });
+    t.appendChild(vis); t.appendChild(ruoli); $('foto').appendChild(t);
+  }
+  ordinabile($('foto'), '.ft', function () { bozza.foto = tutti('.ft', $('foto')).map(function (t) { return t._foto; }); sporco = true; });
   function aggiungi(lista) {
     if (occupato) return;
-    Array.prototype.forEach.call(lista, function (f) {
-      if (!/^image\//.test(f.type)) return;
-      var riga = el('div', 'voce'), i = el('img'), campi = el('div', 'campi'), tipo = selettore(''), testo = campoTesto(''), x = el('button', 'x', '×');
-      var voce = { file: f, riga: riga, tipo: tipo, testo: testo };
-      i.src = URL.createObjectURL(f); i.alt = ''; x.type = 'button'; x.setAttribute('aria-label', 'Non caricare questa foto');
-      x.addEventListener('click', function () { if (occupato) return; coda.splice(coda.indexOf(voce), 1); riga.remove(); pulsante(); });
-      campi.appendChild(tipo); campi.appendChild(testo); riga.appendChild(i); riga.appendChild(campi); riga.appendChild(x);
-      $('coda').appendChild(riga); coda.push(voce);
-    });
-    $('files').value = ''; $('stato').textContent = ''; pulsante();
+    Array.prototype.forEach.call(lista, function (file) { if (!/^image\//.test(file.type)) return; var f = { nuova: file, ruolo: '' }; bozza.foto.push(f); tessera(f); sporco = true; });
+    $('files').value = '';
   }
-  function pulsante() { var n = coda.length; $('pubblica').disabled = !n || occupato; $('pubblica').textContent = n > 1 ? 'Pubblica ' + n + ' foto sul sito' : 'Pubblica sul sito'; }
+  var zona = $('zona');
+  $('files').addEventListener('change', function () { aggiungi(this.files); });
+  ['dragover', 'dragenter'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.add('sopra'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.remove('sopra'); }); });
+  zona.addEventListener('drop', function (e) { aggiungi(e.dataTransfer.files); });
+  $('foglio').addEventListener('input', function () { sporco = true; });
+  function chiudi() {
+    if (occupato) return;
+    if (sporco && !confirm('Chiudere senza salvare le modifiche?')) return;
+    document.body.appendChild($('avviso')); $('foglio').close(); ricarica().catch(function () {});
+  }
+  $('nuovo').addEventListener('click', function () { editor(null); });
+  $('fChiudi').addEventListener('click', chiudi);
+  $('foglio').addEventListener('cancel', function (e) { e.preventDefault(); chiudi(); });
+  window.addEventListener('beforeunload', function (e) { if (occupato || ($('foglio').open && sporco)) { e.preventDefault(); e.returnValue = ''; } });
 
   /* riduce la foto nel telefono prima di inviarla */
   function riduci(file, lato) {
@@ -296,47 +361,93 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
     });
   }
   function invia(nome, blob) { return api('/storage/v1/object/sito-lavori/' + nome, { method: 'POST', headers: { 'Content-Type': blob.type, 'cache-control': 'max-age=31536000' }, body: blob }); }
-  function carica(v) {
-    var id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), grande, piccola;
-    return riduci(v.file, 1600).then(function (b) { grande = b; return riduci(v.file, 640); }).then(function (b) {
+  function carica(f, ordine) {
+    var id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), grande, piccola, nf, nm;
+    return riduci(f.nuova, 1600).then(function (b) { grande = b; return riduci(f.nuova, 640); }).then(function (b) {
       piccola = b;
-      var ext = grande.type === 'image/webp' ? '.webp' : '.jpg', nf = id + ext, nm = id + '_m' + ext;
-      return invia(nf, grande).then(function () { return invia(nm, piccola); }).then(function () {
-        return scrivi('POST', '/rest/v1/sito_lavori', { file: nf, mini: nm, didascalia: v.testo.value.trim(), categoria: v.tipo.value });
+      var ext = grande.type === 'image/webp' ? '.webp' : '.jpg'; nf = id + ext; nm = id + '_m' + ext;
+      return invia(nf, grande);
+    }).then(function () { return invia(nm, piccola); }).then(function () {
+      return scrivi('POST', 'sito_lavori', { progetto_id: bozza.id, file: nf, mini: nm, ruolo: f.ruolo, ordine: ordine }, 'return=representation').then(function (r) { return r.json(); });
+    }).then(function (r) { f.id = r[0].id; f.file = nf; f.mini = nm; f.ordine = ordine; f.salvata = f.ruolo; delete f.nuova; });
+  }
+
+  $('pSalva').addEventListener('click', function () {
+    var titolo = $('pTitolo').value.trim();
+    if (!bozza.foto.length) return avviso('Aggiungete almeno una foto.');
+    if (!titolo) { $('pTitolo').focus(); return avviso('Scrivete il titolo del lavoro.'); }
+    var dati = { titolo: titolo, localita: $('pLuogo').value.trim(), categoria: $('pCat').value, testo: $('pTesto').value.trim(), visibile: $('pVisibile').checked, in_home: $('pHome').checked };
+    var btn = this, prog = $('prog'), nuove = bozza.foto.filter(function (f) { return f.nuova; }).length, fatte = 0, fallite = 0;
+    occupato = true; btn.disabled = $('pElimina').disabled = true; prog.hidden = false; prog.firstElementChild.style.width = '6%';
+    var passo = bozza.nuovo
+      ? scrivi('POST', 'sito_progetti', Object.assign({ id: bozza.id, ordine: Date.now() }, dati)).then(function () { bozza.nuovo = false; })
+      : scrivi('PATCH', 'sito_progetti?id=eq.' + bozza.id, dati);
+    passo.then(function () {
+      return bozza.foto.reduce(function (coda, f, k) {
+        var ordine = k + 1;
+        return coda.then(function () {
+          if (f.nuova) return carica(f, ordine).then(function () { fatte++; btn.textContent = 'Carico ' + fatte + ' di ' + nuove + '...'; prog.firstElementChild.style.width = Math.round(fatte / nuove * 100) + '%'; }, function () { fallite++; });
+          return scrivi('PATCH', 'sito_lavori?id=eq.' + f.id, { ordine: ordine, ruolo: f.ruolo });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      return Promise.all(bozza.tolte.map(function (f) { return scrivi('DELETE', 'sito_lavori?id=eq.' + f.id).then(function () { return togliFile([f.file, f.mini]); }); })).then(function () { bozza.tolte = []; });
+    }).then(function () {
+      occupato = false; btn.disabled = $('pElimina').disabled = false; prog.hidden = true;
+      if (fallite) { btn.textContent = 'Riprova'; return avviso(fallite + ' foto non caricate: premete Riprova.'); }
+      sporco = false; chiudi(); avviso('Fatto, il lavoro è sul sito.');
+    }).catch(function () { occupato = false; btn.disabled = $('pElimina').disabled = false; prog.hidden = true; btn.textContent = 'Riprova'; errore(); });
+  });
+  $('pElimina').addEventListener('click', function () {
+    if (!confirm('Eliminare questo lavoro e tutte le sue foto?')) return;
+    var nomi = []; bozza.foto.concat(bozza.tolte).forEach(function (f) { if (f.file) nomi.push(f.file, f.mini); });
+    scrivi('DELETE', 'sito_progetti?id=eq.' + bozza.id).then(function () { return togliFile(nomi); }).then(function () { sporco = false; chiudi(); avviso('Lavoro eliminato'); }, errore);
+  });
+
+  /* ---------- categorie ---------- */
+  function disegnaCat() {
+    var box = $('cats'); box.textContent = '';
+    cats.forEach(function (c, n) {
+      var r = el('div', 'cat'), i = el('input'), su = bottone('', '↑', 'Sposta su'), giu = bottone('', '↓', 'Sposta giù'), via = bottone('rosso', '×', 'Elimina categoria');
+      i.type = 'text'; i.maxLength = 30; i.value = c.nome; i.setAttribute('aria-label', 'Nome categoria');
+      su.disabled = !n; giu.disabled = n === cats.length - 1;
+      i.addEventListener('change', function () {
+        var nuovo = i.value.trim();
+        if (!nuovo || cats.some(function (x) { return x !== c && x.nome.toLowerCase() === nuovo.toLowerCase(); })) { i.value = c.nome; return avviso('Nome vuoto o già usato'); }
+        scrivi('PATCH', 'sito_categorie?id=eq.' + c.id, { nome: nuovo })
+          .then(function () { return scrivi('PATCH', 'sito_progetti?categoria=eq.' + encodeURIComponent(c.nome), { categoria: nuovo }); })
+          .then(ricarica).then(function () { avviso('Salvato'); }, errore);
       });
+      function sposta(d) {
+        var a = cats.slice(), t = a[n]; a[n] = a[n + d]; a[n + d] = t;
+        Promise.all(a.map(function (x, k) { return scrivi('PATCH', 'sito_categorie?id=eq.' + x.id, { ordine: k + 1 }); })).then(ricarica).catch(errore);
+      }
+      su.addEventListener('click', function () { sposta(-1); }); giu.addEventListener('click', function () { sposta(1); });
+      via.addEventListener('click', function () {
+        if (!confirm('Eliminare la categoria "' + c.nome + '"? I lavori restano sul sito.')) return;
+        scrivi('DELETE', 'sito_categorie?id=eq.' + c.id)
+          .then(function () { return scrivi('PATCH', 'sito_progetti?categoria=eq.' + encodeURIComponent(c.nome), { categoria: '' }); })
+          .then(ricarica).then(function () { avviso('Categoria eliminata'); }, errore);
+      });
+      r.appendChild(i); r.appendChild(su); r.appendChild(giu); r.appendChild(via); box.appendChild(r);
     });
   }
-  $('pubblica').addEventListener('click', function () {
-    var st = $('stato'), lista = coda.slice(), tot = lista.length, fatte = 0, fallite = 0, barra = $('barraProg');
-    occupato = true; pulsante(); barra.hidden = false; st.className = 'msg'; barra.firstElementChild.style.width = '4%';
-    (function prossima(n) {
-      if (!lista.length) {
-        occupato = false; pulsante(); barra.hidden = true;
-        st.className = fallite ? 'msg err' : 'msg ok';
-        st.textContent = fallite ? fallite + ' foto non caricate: sono ancora qui, riprova.' : (tot > 1 ? 'Fatto, le foto sono sul sito.' : 'Fatto, la foto è sul sito.');
-        return elenco().catch(function () {});
-      }
-      var v = lista.shift(); st.textContent = 'Carico la foto ' + n + ' di ' + tot + '...';
-      carica(v).then(function () { coda.splice(coda.indexOf(v), 1); v.riga.remove(); }, function () { fallite++; })
-        .then(function () { fatte++; barra.firstElementChild.style.width = Math.round(fatte / tot * 100) + '%'; prossima(n + 1); });
-    })(1);
+  $('nuovaCat').addEventListener('submit', function (e) {
+    e.preventDefault(); var n = $('catNome').value.trim(); if (!n) return;
+    if (cats.some(function (x) { return x.nome.toLowerCase() === n.toLowerCase(); })) return avviso('Esiste già');
+    scrivi('POST', 'sito_categorie', { nome: n, ordine: cats.length + 1 }).then(function () { $('catNome').value = ''; return ricarica(); }).then(function () { avviso('Categoria aggiunta'); }, errore);
   });
 
-  var zona = $('zona');
-  $('files').addEventListener('change', function () { aggiungi(this.files); });
-  ['dragover', 'dragenter'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.add('sopra'); }); });
-  ['dragleave', 'drop'].forEach(function (t) { zona.addEventListener(t, function (e) { e.preventDefault(); zona.classList.remove('sopra'); }); });
-  zona.addEventListener('drop', function (e) { aggiungi(e.dataTransfer.files); });
-  window.addEventListener('beforeunload', function (e) { if (occupato) { e.preventDefault(); e.returnValue = ''; } });
-
-  $('accesso').addEventListener('submit', function (e) {
-    e.preventDefault(); var b = $('entra'); b.disabled = true; $('errAccesso').textContent = '';
-    token('password', { email: $('email').value.trim(), password: $('password').value })
-      .then(function () { $('password').value = ''; return apri(); })
-      .catch(function () { $('errAccesso').textContent = 'Email o password non corretti.'; })
-      .then(function () { b.disabled = false; });
+  /* ---------- testi ---------- */
+  function caricaTesti() {
+    return leggi('sito_testi?select=chiave,valore').then(function (r) { r.forEach(function (t) { if (t.chiave === 'titolo') $('tTitolo').value = t.valore; if (t.chiave === 'intro') $('tIntro').value = t.valore; }); });
+  }
+  $('testi').addEventListener('submit', function (e) {
+    e.preventDefault();
+    scrivi('POST', 'sito_testi?on_conflict=chiave', [{ chiave: 'titolo', valore: $('tTitolo').value.trim() }, { chiave: 'intro', valore: $('tIntro').value.trim() }], 'resolution=merge-duplicates,return=minimal')
+      .then(function () { avviso('Testi salvati'); }, errore);
   });
-  $('esci').addEventListener('click', function () { fuori(''); });
+
   if (sess) apri();
 })();
 </script>
