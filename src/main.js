@@ -123,12 +123,13 @@
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
 
   /* ---------- comparsa allo scorrimento ---------- */
+  var piccolo = window.matchMedia('(max-width: 760px)').matches;
   var rv = $$('.rv, [data-split]');
   if (reduce || !('IntersectionObserver' in window)) {
     rv.forEach(function (el) { el.classList.add('in'); });
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) en.target.classList.add('in'); else en.target.classList.remove('in'); });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); if (piccolo) io.unobserve(en.target); } else en.target.classList.remove('in'); });
     }, { rootMargin: '0px 0px -9% 0px', threshold: 0.08 });
     rv.forEach(function (el) { io.observe(el); });
   }
@@ -136,7 +137,7 @@
   /* ---------- numeri che salgono ---------- */
   function conta(el) {
     var target = parseInt(el.getAttribute('data-n'), 10) || 0;
-    if (reduce) { el.textContent = String(target); return; }
+    if (reduce || piccolo) { el.textContent = String(target); return; }
     var start = null, dur = 1900, tok = (el._t = (el._t || 0) + 1);
     (function frame(now) {
       if (el._t !== tok) return;
@@ -148,7 +149,7 @@
   }
   var nums = $$('[data-n]');
   if (nums.length) {
-    if (!('IntersectionObserver' in window)) { nums.forEach(conta); }
+    if (piccolo || !('IntersectionObserver' in window)) { nums.forEach(conta); }
     else {
       var io2 = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) conta(en.target); else { en.target._t = (en.target._t || 0) + 1; en.target.textContent = '0'; } });
@@ -307,7 +308,10 @@
     var rrender = function () {
       rcs.forEach(function (c, i) {
         var d = rdiff(i), ad = Math.abs(d);
+        var salta = c._d !== undefined && Math.abs(d - c._d) > 2; c._d = d;
+        if (salta) c.style.transition = 'none';
         c.style.setProperty('--d', d); c.style.setProperty('--ad', Math.min(ad, 2));
+        if (salta) { void c.offsetWidth; requestAnimationFrame(function () { c.style.transition = ''; }); }
         c.classList.toggle('is-on', d === 0);
         if (ad > 1) c.setAttribute('data-hide', ''); else c.removeAttribute('data-hide');
         c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');

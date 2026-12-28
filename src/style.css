@@ -1001,3 +1001,18 @@ body.is-ready .bulb-halo, body.is-ready .bulb-on, body.is-ready .bulb-rays { ani
   .sys-info p { display: none; }
   .sys-info .btn { min-height: 40px; }
 }
+/* ---- iPhone: la sezione impianti riempie lo schermo visibile, qualunque sia la barra di Safari ---- */
+@media (max-width: 760px) {
+  html { background: var(--navy-deep); }
+  #labTrack .lab-stick { height: calc(100svh - var(--header-h)); height: calc(100dvh - var(--header-h)); justify-content: flex-start; padding: .8rem 0 calc(.7rem + env(safe-area-inset-bottom)); }
+  #labTrack .lab-stick > .wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #servizi .lab-stick .head { flex: none; }
+  #servizi .lab { flex: 1; min-height: 0; height: auto; display: flex; flex-direction: column; gap: .7rem; }
+  #servizi .sys-list { flex: none; }
+  #servizi .sys-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #servizi .sys-svg { flex: 1 1 0; min-height: 0; height: 100%; max-height: none; }
+  #servizi .sys-info { flex: none; }
+  .dock { transform: translateY(calc(100% + 4rem)); }
+  .dock.is-on { transform: none; }
+  .lab-on .dock, .lab-on .dock.is-on { transform: translateY(calc(100% + 4rem)) !important; }
+}
