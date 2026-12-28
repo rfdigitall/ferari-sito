@@ -972,3 +972,32 @@ body.is-ready .bulb-halo, body.is-ready .bulb-on, body.is-ready .bulb-rays { ani
 .pagina-lavori #lavori { padding-top: calc(var(--header-h) + 3rem); min-height: 72vh; }
 .gal-vuoto { margin-top: 2rem; color: var(--mut-l); font-size: 1.1rem; }
 @media (min-width: 1000px) and (max-width: 1239px) { .nav { gap: 1rem; } .h-tel { display: none; } }
+/* ---- telefono: le stesse cose del computer, in verticale e leggibili ---- */
+@media (max-width: 760px) {
+  /* il disegno della casa a tutta larghezza, con le scritte che si leggono */
+  .blueprint svg { width: 100%; height: auto; max-height: 48svh; }
+  .blueprint .bp-txt { font-size: 19px; }
+  .blueprint .bp-num { font-size: 17px; }
+  /* i sei impianti tutti in vista, come nell'elenco del computer */
+  .sys-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; margin-inline: 0; padding: 0; overflow: visible; border-top: 1px solid var(--line-l); }
+  .sys-btn, .sys-btn[aria-selected="true"] { min-height: 46px; padding: .35rem 0; border: 0; border-bottom: 1px solid var(--line-l); border-radius: 0; background: none; color: var(--ink); white-space: normal; }
+  .sys-btn .t { font-size: .98rem; line-height: 1.2; }
+  .sys-btn::before { display: block; }
+  .sys-btn[aria-selected="true"] .t { color: var(--azure-d); }
+  .sys-svg { max-height: max(110px, calc(100svh - 478px)); }
+  .sys-svg .lbl { font-size: 19px; letter-spacing: 0; }
+  .zmap-fig svg text { font-size: 17px; }
+  .js .pstep.rv, .js .row.rv { transition-delay: 0s !important; transition-duration: .7s; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .lab-stick { padding-top: .1rem; }
+  .lab-stick .h2 { font-size: 1.35rem; }
+  .lab-stick .head { margin-bottom: .4rem; }
+  .sys-btn, .sys-btn[aria-selected="true"] { min-height: 36px; padding: .15rem 0; }
+  .sys-btn .t { font-size: .85rem; }
+  .sys-svg { max-height: 104px; }
+  .sys-info { padding: .5rem .8rem .6rem; gap: .4rem; }
+  .sys-info h3 { font-size: 1.15rem; margin: 0; }
+  .sys-info p { display: none; }
+  .sys-info .btn { min-height: 40px; }
+}
