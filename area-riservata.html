@@ -51,7 +51,7 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
 #files{position:absolute;opacity:0;width:1px;height:1px}
 #coda{display:grid;gap:.8rem;margin:1rem 0}
 .voce{display:grid;grid-template-columns:96px 1fr auto;gap:.8rem;align-items:start;border:1px solid var(--line);border-radius:12px;padding:.7rem}
-.voce img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+.voce img{width:96px;height:96px;object-fit:contain;background:#eef0fb;border-radius:8px}
 .campi{display:grid;gap:.1rem}.campi input,.campi select{margin-top:.35rem;padding:.55rem .7rem;font-size:.95rem}
 .x{color:var(--mut);font-size:1.4rem;line-height:1;padding:.2rem .4rem}
 #barraProg{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:.9rem}
@@ -60,7 +60,13 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
 .titolo span{color:var(--mut);font-weight:600}
 #elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
 .foto{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 26px rgba(10,10,44,.08);display:flex;flex-direction:column}
-.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e4e7f5;cursor:grab}
+.foto.presa{opacity:.45}.foto.sopra{outline:3px solid var(--amber)}
+.azioni{flex-wrap:wrap}.azioni button.on{background:var(--navy);color:#fff}
+#cats{display:grid;gap:.5rem;margin-bottom:.9rem}.cat{display:flex;gap:.4rem;align-items:center}.cat input{margin:0;flex:1}
+.cat button,#catAdd{background:#eef0fb;padding:.55rem .75rem}.cat .via{background:#fdeceb;color:#c5221f}
+.nuova{display:flex;gap:.5rem}.nuova input{margin:0;flex:1}
+.card+.card{margin-top:1.2rem}
 .foto .campi{padding:.3rem .8rem .5rem}
 .azioni{display:flex;gap:.4rem;padding:0 .8rem .8rem;margin-top:auto}
 .azioni button{flex:1;padding:.55rem .4rem;font-size:.88rem;background:#eef0fb}
@@ -106,7 +112,14 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
       <div id="barraProg" hidden><i></i></div>
       <p class="msg" id="stato" role="status"></p>
     </section>
+    <section class="card">
+      <h2>Categorie</h2>
+      <p class="sub2">Decidete voi i nomi e l'ordine. Sul sito diventano i pulsanti per filtrare le foto.</p>
+      <div id="cats"></div>
+      <form class="nuova" id="nuovaCat"><input type="text" id="catNome" maxlength="30" placeholder="Nuova categoria, es. Bagni" aria-label="Nuova categoria"><button id="catAdd">Aggiungi</button></form>
+    </section>
     <div class="titolo"><h2>Foto pubblicate</h2><span id="conta"></span></div>
+    <p class="sub2">Per cambiare posto trascinate la foto (dal computer) o usate Prima / Dopo. "Grande" la mostra a tutta larghezza.</p>
     <div id="elenco"></div>
   </main>
 </div>
@@ -117,10 +130,10 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
   'use strict';
   var BASE = 'https://rxlrfkmmoqdowjzsipgj.supabase.co';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4bHJma21tb3Fkb3dqenNpcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjkyMzUsImV4cCI6MjA5OTk0NTIzNX0.86OHaiTD7vyBkX-SgAlCFf0m4GxWobX26_Rz3oW2Ya8';
-  var CAT = ['', 'Elettrico', 'Idraulico', 'Climatizzazione', 'Caldaie'];
+  var cats = [];
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, testo) { var e = document.createElement(tag); if (cls) e.className = cls; if (testo) e.textContent = testo; return e; };
-  var sess = null, coda = [], foto = [], occupato = false, tAvviso;
+  var sess = null, coda = [], foto = [], occupato = false, tAvviso, presa = -1;
   try { sess = JSON.parse(localStorage.getItem('ferari_area') || 'null'); } catch (e) {}
 
   function salva(s) { sess = s; try { s ? localStorage.setItem('ferari_area', JSON.stringify(s)) : localStorage.removeItem('ferari_area'); } catch (e) {} }
@@ -146,20 +159,70 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
   function apri() {
     return api('/rest/v1/sito_admin?select=user_id&user_id=eq.' + sess.uid).then(function (r) { return r.json(); }).then(function (a) {
       if (!a.length) return fuori('Questo utente non è autorizzato.');
-      $('chi').textContent = sess.email; mostra(true); return elenco();
+      $('chi').textContent = sess.email; mostra(true); return categorie().then(elenco);
     }).catch(function () { fuori('Accedi di nuovo.'); });
   }
 
-  function selettore(valore) {
-    var s = el('select'); s.setAttribute('aria-label', 'Tipo di lavoro');
-    CAT.forEach(function (c) { var o = el('option', '', c || 'Tipo di lavoro'); o.value = c; s.appendChild(o); });
-    s.value = valore || ''; return s;
+  function opzioni(s, valore) {
+    s.textContent = '';
+    [''].concat(cats.map(function (c) { return c.nome; })).forEach(function (n) { var o = el('option', '', n || 'Senza categoria'); o.value = n; s.appendChild(o); });
+    s.value = valore || '';
+  }
+  function selettore(valore) { var s = el('select'); s.setAttribute('aria-label', 'Categoria'); opzioni(s, valore); return s; }
+  function categorie() {
+    return api('/rest/v1/sito_categorie?select=id,nome,ordine&order=ordine.asc').then(function (r) { return r.json(); }).then(function (r) {
+      cats = r; disegnaCat();
+      coda.forEach(function (v) { opzioni(v.tipo, v.tipo.value); });
+    });
+  }
+  function ricarica() { return categorie().then(elenco); }
+  function errore() { avviso('Non riuscito, riprova'); ricarica().catch(function () {}); }
+  function disegnaCat() {
+    var box = $('cats'); box.textContent = '';
+    cats.forEach(function (c, n) {
+      var r = el('div', 'cat'), i = el('input'), su = el('button', '', '\u2191'), giu = el('button', '', '\u2193'), via = el('button', 'via', '\u00d7');
+      i.type = 'text'; i.maxLength = 30; i.value = c.nome; i.setAttribute('aria-label', 'Nome categoria');
+      su.type = giu.type = via.type = 'button'; su.disabled = !n; giu.disabled = n === cats.length - 1;
+      su.setAttribute('aria-label', 'Sposta su'); giu.setAttribute('aria-label', 'Sposta giu'); via.setAttribute('aria-label', 'Elimina categoria');
+      i.addEventListener('change', function () {
+        var nuovo = i.value.trim();
+        if (!nuovo || cats.some(function (x) { return x !== c && x.nome.toLowerCase() === nuovo.toLowerCase(); })) { i.value = c.nome; return avviso('Nome vuoto o già usato'); }
+        scrivi('PATCH', '/rest/v1/sito_categorie?id=eq.' + c.id, { nome: nuovo })
+          .then(function () { return scrivi('PATCH', '/rest/v1/sito_lavori?categoria=eq.' + encodeURIComponent(c.nome), { categoria: nuovo }); })
+          .then(ricarica).then(function () { avviso('Salvato'); }, errore);
+      });
+      function sposta(d) {
+        var a = cats.slice(), t = a[n]; a[n] = a[n + d]; a[n + d] = t;
+        Promise.all(a.map(function (x, k) { return scrivi('PATCH', '/rest/v1/sito_categorie?id=eq.' + x.id, { ordine: k + 1 }); })).then(categorie).catch(errore);
+      }
+      su.addEventListener('click', function () { sposta(-1); }); giu.addEventListener('click', function () { sposta(1); });
+      via.addEventListener('click', function () {
+        if (!confirm('Eliminare la categoria "' + c.nome + '"? Le foto restano sul sito.')) return;
+        api('/rest/v1/sito_categorie?id=eq.' + c.id, { method: 'DELETE' })
+          .then(function () { return scrivi('PATCH', '/rest/v1/sito_lavori?categoria=eq.' + encodeURIComponent(c.nome), { categoria: '' }); })
+          .then(ricarica).then(function () { avviso('Categoria eliminata'); }, errore);
+      });
+      r.appendChild(i); r.appendChild(su); r.appendChild(giu); r.appendChild(via); box.appendChild(r);
+    });
+  }
+  $('nuovaCat').addEventListener('submit', function (e) {
+    e.preventDefault(); var n = $('catNome').value.trim(); if (!n) return;
+    if (cats.some(function (x) { return x.nome.toLowerCase() === n.toLowerCase(); })) return avviso('Esiste già');
+    scrivi('POST', '/rest/v1/sito_categorie', { nome: n, ordine: cats.length + 1 }).then(function () { $('catNome').value = ''; return categorie().then(disegna); }).then(function () { avviso('Categoria aggiunta'); }, errore);
+  });
+  /* nuovo ordine delle foto: salva solo quelle che cambiano */
+  function sposta(da, a) {
+    if (a < 0 || a >= foto.length || da === a) return;
+    var x = foto.splice(da, 1)[0]; foto.splice(a, 0, x); disegna();
+    var cambi = [];
+    foto.forEach(function (f, k) { var o = (foto.length - k) * 1000; if (f.ordine !== o) { f.ordine = o; cambi.push(scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + f.id, { ordine: o })); } });
+    Promise.all(cambi).then(function () { avviso('Ordine salvato'); }, errore);
   }
   function campoTesto(valore) { var i = el('input'); i.type = 'text'; i.maxLength = 120; i.value = valore || ''; i.placeholder = 'Descrizione, es. Quadro nuovo a Zocca'; i.setAttribute('aria-label', 'Descrizione'); return i; }
 
   /* foto pubblicate */
   function elenco() {
-    return api('/rest/v1/sito_lavori?select=id,file,mini,didascalia,categoria,ordine&order=ordine.desc').then(function (r) { return r.json(); }).then(function (righe) { foto = righe; disegna(); });
+    return api('/rest/v1/sito_lavori?select=id,file,mini,didascalia,categoria,ordine,grande&order=ordine.desc').then(function (r) { return r.json(); }).then(function (righe) { foto = righe; disegna(); });
   }
   function disegna() {
     var box = $('elenco'); box.textContent = '';
@@ -173,11 +236,18 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
           .then(function () { x.categoria = tipo.value; x.didascalia = testo.value.trim(); avviso('Salvato'); }).catch(function () { avviso('Non salvato, riprova'); });
       }
       tipo.addEventListener('change', aggiorna); testo.addEventListener('change', aggiorna);
-      var su = el('button', '', n ? 'Metti per prima' : 'È la prima'); su.type = 'button'; su.disabled = !n;
-      su.addEventListener('click', function () {
-        su.disabled = true;
-        scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + x.id, { ordine: Date.now() }).then(elenco).then(function () { avviso('Spostata in cima'); }).catch(function () { su.disabled = false; avviso('Non riuscito, riprova'); });
+      var prima = el('button', '', '\u2190 Prima'), dopo = el('button', '', 'Dopo \u2192'), grande = el('button', x.grande ? 'on' : '', 'Grande');
+      prima.type = dopo.type = grande.type = 'button'; prima.disabled = !n; dopo.disabled = n === foto.length - 1; grande.setAttribute('aria-pressed', x.grande ? 'true' : 'false');
+      prima.addEventListener('click', function () { sposta(n, n - 1); }); dopo.addEventListener('click', function () { sposta(n, n + 1); });
+      grande.addEventListener('click', function () {
+        scrivi('PATCH', '/rest/v1/sito_lavori?id=eq.' + x.id, { grande: !x.grande }).then(function () { x.grande = !x.grande; disegna(); avviso('Salvato'); }, errore);
       });
+      i.draggable = true;
+      i.addEventListener('dragstart', function (e) { presa = n; c.classList.add('presa'); e.dataTransfer.setData('text/plain', x.id); });
+      i.addEventListener('dragend', function () { presa = -1; c.classList.remove('presa'); });
+      c.addEventListener('dragover', function (e) { if (presa < 0) return; e.preventDefault(); c.classList.add('sopra'); });
+      c.addEventListener('dragleave', function () { c.classList.remove('sopra'); });
+      c.addEventListener('drop', function (e) { if (presa < 0) return; e.preventDefault(); c.classList.remove('sopra'); var da = presa; presa = -1; sposta(da, n); });
       var via = el('button', 'via', 'Togli'); via.type = 'button';
       via.addEventListener('click', function () {
         if (!confirm('Togliere questa foto dal sito?')) return;
@@ -186,7 +256,7 @@ main{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
           .then(function () { return api('/storage/v1/object/sito-lavori', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prefixes: [x.file, x.mini] }) }).catch(function () {}); })
           .then(elenco).then(function () { avviso('Foto tolta'); }).catch(function () { via.disabled = false; avviso('Non riuscito, riprova'); });
       });
-      campi.appendChild(tipo); campi.appendChild(testo); az.appendChild(su); az.appendChild(via);
+      campi.appendChild(tipo); campi.appendChild(testo); az.appendChild(prima); az.appendChild(dopo); az.appendChild(grande); az.appendChild(via);
       c.appendChild(i); c.appendChild(campi); c.appendChild(az); box.appendChild(c);
     });
   }

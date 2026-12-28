@@ -347,9 +347,10 @@
       $('#lbxI').src = a.getAttribute('href'); $('#lbxI').alt = im ? im.alt : '';
       $('#lbxC').textContent = a.getAttribute('data-cap') || '';
     };
+    var visibili = function () { return $$('.gal-i', gal).filter(function (a) { return !a.hidden; }); };
     gal.addEventListener('click', function (e) {
       var a = e.target.closest('.gal-i'); if (!a) return;
-      e.preventDefault(); gi = $$('.gal-i', gal); gshow(gi.indexOf(a)); lb.showModal();
+      e.preventDefault(); gi = visibili(); gshow(gi.indexOf(a)); lb.showModal();
     });
     $('#lbxX').addEventListener('click', function () { lb.close(); });
     $('#lbxP').addEventListener('click', function () { gshow(gc - 1); });
@@ -361,25 +362,55 @@
     lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') gshow(gc + 1); if (e.key === 'ArrowLeft') gshow(gc - 1); });
 
     var SB = 'https://rxlrfkmmoqdowjzsipgj.supabase.co', SK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4bHJma21tb3Fkb3dqenNpcGdqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjkyMzUsImV4cCI6MjA5OTk0NTIzNX0.86OHaiTD7vyBkX-SgAlCFf0m4GxWobX26_Rz3oW2Ya8';
-    fetch(SB + '/rest/v1/sito_lavori?select=file,mini,didascalia,categoria&order=ordine.desc&limit=60', { headers: { apikey: SK } })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (righe) {
-        if (!righe.length) return;
+    var leggi = function (q) { return fetch(SB + '/rest/v1/' + q, { headers: { apikey: SK } }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); };
+    Promise.all([leggi('sito_lavori?select=file,mini,didascalia,categoria,grande&order=ordine.desc&limit=100'), leggi('sito_categorie?select=nome&order=ordine.asc')])
+      .then(function (dati) {
+        var tutti = gal.hasAttribute('data-tutti');
+        var righe = dati[0]; if (!righe.length) { if (tutti) $('#vuoto').hidden = false; return; }
+        var filtro = '', quante = tutti ? 12 : 6, piu = null, pub = SB + '/storage/v1/object/public/sito-lavori/';
+        /* ogni foto tiene la sua forma: niente tagli */
+        var forma = function (a, i) { if (i.naturalWidth) a.style.setProperty('--r', (i.naturalWidth / i.naturalHeight).toFixed(4)); };
         righe.forEach(function (x) {
-          var a = doc.createElement('a'), i = doc.createElement('img'), pub = SB + '/storage/v1/object/public/sito-lavori/';
-          a.className = 'gal-i'; a.href = pub + x.file; a.setAttribute('data-cap', [x.categoria, x.didascalia].filter(Boolean).join(' · '));
-          i.sizes = righe.length === 1 ? '(max-width: 900px) 100vw, 880px' : '(max-width: 700px) 100vw, 420px'; i.srcset = pub + x.mini + ' 640w, ' + pub + x.file + ' 1600w'; i.src = pub + x.mini; i.decoding = 'async'; i.alt = x.didascalia || 'Lavoro realizzato da Ferari Impianti'; i.loading = 'lazy'; i.width = 640; i.height = 480;
-          a.appendChild(i); a.hidden = gal.children.length >= 9; gal.appendChild(a);
+          var a = doc.createElement('a'), i = doc.createElement('img');
+          a.className = x.grande || righe.length === 1 ? 'gal-i gal-g' : 'gal-i'; a.href = pub + x.file;
+          a.setAttribute('data-cap', x.didascalia || ''); a.setAttribute('data-cat', x.categoria || '');
+          i.alt = x.didascalia || x.categoria || 'Lavoro realizzato da Ferari Impianti'; i.decoding = 'async';
+          i.addEventListener('load', function () { forma(a, i); });
+          i.src = pub + (x.grande || righe.length === 1 ? x.file : x.mini);
+          a.appendChild(i); gal.appendChild(a); if (i.complete) forma(a, i);
         });
-        gal.setAttribute('data-n', righe.length > 3 ? 'tante' : righe.length);
-        if (righe.length > 9) {
-          var piu = doc.createElement('button'); piu.type = 'button'; piu.className = 'btn btn-ink gal-piu'; piu.textContent = 'Mostra altre foto';
-          piu.addEventListener('click', function () { $$('.gal-i[hidden]', gal).slice(0, 9).forEach(function (a) { a.hidden = false; }); if (!$('.gal-i[hidden]', gal)) piu.remove(); });
-          gal.after(piu);
+        if (!tutti) {
+          var vai = doc.createElement('a'); vai.className = 'btn btn-ink gal-piu'; vai.href = '/lavori'; vai.textContent = 'Vedi tutti i lavori'; gal.after(vai);
         }
+        var mostra = function () {
+          var n = 0, restano = false;
+          $$('.gal-i', gal).forEach(function (a) {
+            var ok = !filtro || a.getAttribute('data-cat') === filtro;
+            a.hidden = !ok || n >= quante; if (ok) { if (n >= quante) restano = true; n++; }
+          });
+          if (piu) piu.hidden = !restano;
+        };
+        if (tutti && righe.length > quante) {
+          piu = doc.createElement('button'); piu.type = 'button'; piu.className = 'btn btn-ink gal-piu'; piu.textContent = 'Mostra altre foto';
+          piu.addEventListener('click', function () { quante += 12; mostra(); }); gal.after(piu);
+        }
+        var usate = dati[1].map(function (c) { return c.nome; }).filter(function (n) { return righe.some(function (x) { return x.categoria === n; }); });
+        if (tutti && usate.length > 1) {
+          var barra = doc.createElement('div'); barra.className = 'gal-filtri'; barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', 'Filtra i lavori');
+          [''].concat(usate).forEach(function (n) {
+            var b = doc.createElement('button'); b.type = 'button'; b.textContent = n || 'Tutti'; b.setAttribute('aria-pressed', n ? 'false' : 'true');
+            b.addEventListener('click', function () {
+              filtro = n; quante = 12;
+              $$('button', barra).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+              mostra();
+            });
+            barra.appendChild(b);
+          });
+          gal.before(barra);
+        }
+        mostra();
         $('#lavori').hidden = false;
-      })
-      .catch(function () {});
+      });
   }
 
   /* ---------- zone: mappa interattiva ---------- */

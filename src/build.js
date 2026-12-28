@@ -14,4 +14,27 @@ h = h.replace(/js\/main(\.\w{8})?\.js/, `js/main.${hj}.js`);
 fs.writeFileSync(SITE + 'index.html', h);
 const p = fs.readFileSync(SITE + 'privacy.html', 'utf8');
 fs.writeFileSync(SITE + 'privacy.html', p.replace(/css\/style(\.\w{8})?\.css/, `css/style.${hc}.css`));
+/* pagina /lavori: stessa testata, menu e piede della home */
+const tra = (s, a, z) => { const i = s.indexOf(a), k = s.indexOf(z, i + a.length); if (i < 0 || k < 0) throw new Error('lavori: ' + a); return s.slice(i, k); };
+const home = fs.readFileSync(SITE + 'index.html', 'utf8');
+let testa = home.slice(0, home.indexOf('<body>'))
+  .replace(/<title>[^<]*<\/title>/, '<title>I nostri lavori | Ferari Impianti</title>')
+  .replace(/(<meta name="description" content=")[^"]*/, '$1Foto dei lavori elettrici, idraulici e di climatizzazione realizzati da Ferari Impianti tra Modena, Bologna e l\'Appennino.')
+  .replace(/(<meta property="og:title" content=")[^"]*/, '$1I nostri lavori | Ferari Impianti')
+  .replace(/https:\/\/ferarimpianti\.it\/(?=")/g, 'https://ferarimpianti.it/lavori')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, '');
+const sezione = `<section class="section paper" id="lavori" aria-labelledby="t-lavori">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow mono">Lavori realizzati</p>
+        <h1 class="h2" id="t-lavori">I nostri <em>lavori</em></h1>
+      </div>
+      <div class="gal" id="gal" data-tutti></div>
+      <p class="gal-vuoto" id="vuoto" hidden>Stiamo preparando le foto dei nostri lavori. Tornate presto.</p>
+    </div>
+    ${tra(home, '<dialog class="lbx"', '</dialog>')}</dialog>
+  </section>`;
+const corpo = '<body class="pagina-lavori">\n' + tra(home, '<header class="header"', '<main') + '<main id="contenuto">\n  ' + sezione + '\n</main>\n\n' + home.slice(home.indexOf('<footer class="footer">'));
+const pagina = (testa + corpo).replace(/href="#top"/g, 'href="/"').replace(/href="#(servizi|metodo|perche|zone|faq|preventivo)"/g, 'href="/#$1"');
+fs.writeFileSync(SITE + 'lavori.html', pagina);
 console.log('css', hc, 'js', hj);
