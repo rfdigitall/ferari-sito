@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9PZ07DINMDWfsWCL/0iBIElMpa+mib5iX4OOb/YS+QQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://rxlrfkmmoqdowjzsipgj.supabase.co; connect-src https://rxlrfkmmoqdowjzsipgj.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#11114d">
@@ -182,6 +183,8 @@ main{max-width:1040px;margin:0 auto;padding:1.1rem 1.1rem 5rem}
   var bottone = function (cls, testo, etichetta) { var b = el('button', cls, testo); b.type = 'button'; if (etichetta) b.setAttribute('aria-label', etichetta); return b; };
   var sess = null, cats = [], lavori = [], bozza = null, occupato = false, sporco = false, tAvviso;
   try { sess = JSON.parse(localStorage.getItem('ferari_area') || 'null'); } catch (e) {}
+  /* dopo 30 giorni senza aprire l'area bisogna rientrare con la password */
+  if (sess && sess.scade && Date.now() - sess.scade > 30 * 864e5) { sess = null; try { localStorage.removeItem('ferari_area'); } catch (e) {} }
 
   /* ---------- collegamento ---------- */
   function salva(s) { sess = s; try { s ? localStorage.setItem('ferari_area', JSON.stringify(s)) : localStorage.removeItem('ferari_area'); } catch (e) {} }
@@ -221,7 +224,10 @@ main{max-width:1040px;margin:0 auto;padding:1.1rem 1.1rem 5rem}
       .catch(function () { $('errAccesso').textContent = 'Email o password non corretti.'; })
       .then(function () { b.disabled = false; });
   });
-  $('esci').addEventListener('click', function () { fuori(''); });
+  $('esci').addEventListener('click', function () {
+    var chiusa = fresca().then(function () { return fetch(BASE + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + sess.a } }); }).catch(function () {});
+    chiusa.then(function () { fuori(''); });
+  });
   tutti('nav.tab button').forEach(function (b) {
     b.addEventListener('click', function () {
       tutti('nav.tab button').forEach(function (o) { o.setAttribute('aria-selected', o === b ? 'true' : 'false'); $('t-' + o.dataset.tab).hidden = o !== b; });

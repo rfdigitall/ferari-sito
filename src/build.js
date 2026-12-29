@@ -37,4 +37,11 @@ const sezione = `<section class="section paper" id="lavori" aria-labelledby="t-l
 const corpo = '<body class="pagina-lavori">\n' + tra(home, '<header class="header"', '<main') + '<main id="contenuto">\n  ' + sezione + '\n</main>\n\n' + home.slice(home.indexOf('<footer class="footer">'));
 const pagina = (testa + corpo).replace(/href="#top"/g, 'href="/"').replace(/href="#(servizi|metodo|perche|zone|faq|preventivo)"/g, 'href="/#$1"');
 fs.writeFileSync(SITE + 'lavori.html', pagina);
+/* area riservata: il browser esegue solo lo script della pagina e parla solo con Supabase */
+let area = fs.readFileSync(SITE + 'area-riservata.html', 'utf8').replace(/\r\n/g, '\n');
+const firma = crypto.createHash('sha256').update(area.match(/<script>([\s\S]*?)<\/script>/)[1]).digest('base64');
+const db = area.match(/var BASE = '([^']+)'/)[1];
+const csp = `default-src 'none'; script-src 'sha256-${firma}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: ${db}; connect-src ${db}; manifest-src 'self'; base-uri 'none'; form-action 'none'`;
+area = area.replace(/(http-equiv="Content-Security-Policy" content=")[^"]*/, (m, a) => a + csp);
+fs.writeFileSync(SITE + 'area-riservata.html', area);
 console.log('css', hc, 'js', hj);
